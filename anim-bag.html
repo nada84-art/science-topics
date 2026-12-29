@@ -10,7 +10,7 @@
 html,body{margin:0;height:100%}
 body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);
   background:linear-gradient(180deg,#eaf4ff,#f7fbff 45%,#eef5fb);overflow-x:hidden;-webkit-text-size-adjust:100%}
-.app{min-height:100dvh;display:flex;flex-direction:column}
+.app{height:100dvh;min-height:100dvh;display:flex;flex-direction:column;overflow:hidden}
 header{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.95);border-bottom:1px solid var(--line)}
 .hrow{display:flex;align-items:center;gap:8px;max-width:900px;margin:0 auto;padding:8px 12px}
 .ibtn{width:42px;height:42px;flex:0 0 42px;border-radius:12px;border:1px solid var(--line);background:#fff;font-size:19px;display:grid;place-items:center;color:var(--ink);padding:0}
@@ -19,7 +19,7 @@ header{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.95);border-
 .pbar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,#4fb0ff,#0f7bd6);transition:width .3s}
 .stars{display:flex;align-items:center;gap:2px;font-size:14px;color:#a86a00;transition:transform .18s}
 .stars.pop{transform:scale(1.35)}
-main{flex:1;display:flex;flex-direction:column;width:100%;max-width:900px;margin:0 auto;padding:10px 12px 12px}
+main{flex:1;display:flex;flex-direction:column;width:100%;max-width:900px;margin:0 auto;padding:10px 12px 12px;min-height:0}
 .screen{position:relative;display:none;flex:1;flex-direction:column;min-height:0}
 .screen.on{display:flex}
 .mo{display:flex;align-items:center;gap:9px;margin-bottom:8px}
@@ -38,7 +38,8 @@ main{flex:1;display:flex;flex-direction:column;width:100%;max-width:900px;margin
 .row{display:flex;gap:8px;margin-top:9px}
 .btn{flex:1;min-height:54px;border-radius:14px;border:0;background:var(--accent);color:#fff;font-size:clamp(16px,4.5vw,19px);font-weight:800;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 6px 16px rgba(15,123,214,.28)}
 .btn:active{transform:scale(.98)}.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line);box-shadow:none}
-.btn:disabled{opacity:.45;box-shadow:none}
+.btn:disabled{opacity:.5;box-shadow:none}
+.btn.live{opacity:1}
 .picks{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:9px}
 .pick{background:#fff;border:2px solid var(--line);border-radius:14px;height:64px;display:grid;place-items:center;box-shadow:var(--shadow)}
 .pick.sel{border-color:#0f7bd6;background:#f2f9ff}
@@ -57,7 +58,7 @@ main{flex:1;display:flex;flex-direction:column;width:100%;max-width:900px;margin
 .msg:empty{display:none}
 .msg{pointer-events:none;position:absolute;left:50%;top:10px;transform:translateX(-50%);background:rgba(255,255,255,.94);border-radius:12px;padding:6px 12px;font-size:13px;font-weight:800;box-shadow:var(--shadow);z-index:6;white-space:nowrap}
 
-.cards{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px;overflow-y:auto;flex:1;min-height:0;align-content:start;padding-bottom:8px;-webkit-overflow-scrolling:touch}
 .card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:12px 8px;display:flex;flex-direction:column;align-items:center;gap:6px;
   box-shadow:var(--shadow);font-weight:900;font-size:clamp(13px,3.6vw,16px);color:var(--ink)}
 .card:active{transform:scale(.97)}
@@ -89,6 +90,33 @@ canvas.dcv{position:absolute;inset:0;width:100%;height:100%;touch-action:none;di
 .stage.road{background:linear-gradient(180deg,#dff0ff 0%,#eaf6ff 58%,#8e9aa6 58%,#6f7b86 100%)}
 .stage.grass{background:linear-gradient(180deg,#dff0ff 0%,#eaf6ff 56%,#a8d98a 56%,#7fbf62 100%)}
 .stage.table{background:linear-gradient(180deg,#fff7ec 0%,#ffeed7 55%,#d8a86a 55%,#c1914f 100%)}
+.stage.wall{background:linear-gradient(180deg,#fdf7ea 0%,#f7ecd8 60%,#efdfc4 100%)}
+.stage.sky{background:linear-gradient(180deg,#e3f4ff 0%,#c3e6ff 58%,#a3d5f4 100%)}
+.stage.night{background:linear-gradient(180deg,#1b2740 0%,#25334f 58%,#31415f 100%)}
+.part.float{animation:floatA 3.4s ease-in-out infinite}
+@keyframes floatA{0%,100%{transform:translateY(0)}50%{transform:translateY(-18px)}}
+.part.glow{animation:glowA 2.8s ease-in-out infinite}
+@keyframes glowA{0%,100%{filter:brightness(1)}50%{filter:brightness(1.18) drop-shadow(0 0 16px rgba(255,214,120,.95))}}
+.part.drop{animation:dropA 2.4s ease-in-out infinite}
+@keyframes dropA{0%{transform:translateY(-30px)}40%,100%{transform:translateY(0)}}
+.part.twinkle{animation:twA 2.2s ease-in-out infinite}
+@keyframes twA{0%,100%{transform:scale(.86);opacity:.75}50%{transform:scale(1.06);opacity:1}}
+.part.ray{animation:rayA 8s linear infinite;transform-origin:50% 50%}
+@keyframes rayA{to{transform:rotate(360deg)}}
+.part.legA{animation:legA 1s ease-in-out infinite;transform-origin:50% 0%}
+@keyframes legA{0%,100%{transform:rotate(17deg)}50%{transform:rotate(-17deg)}}
+.part.legB{animation:legB 1s ease-in-out infinite;transform-origin:50% 0%}
+@keyframes legB{0%,100%{transform:rotate(-17deg)}50%{transform:rotate(17deg)}}
+.part.crouch{animation:crouchA 2.6s ease-in-out infinite}
+@keyframes crouchA{0%,12%{transform:translateY(0) scaleY(1)}20%,30%{transform:translateY(8px) scaleY(.86)}38%{transform:translateY(-6px) scaleY(1.05)}46%,86%{transform:translateY(-46px) scaleY(1)}94%,100%{transform:translateY(0) scaleY(1)}}
+.part.pop{animation:popA 2.4s ease-out infinite}
+@keyframes popA{0%{opacity:0;transform:scale(.4)}18%{opacity:1;transform:scale(1.08)}24%,100%{opacity:1;transform:scale(1)}}
+.drift{position:absolute;width:7px;height:7px;border-radius:50%;background:#fff;opacity:.55;pointer-events:none;animation:driftA 11s linear infinite}
+@keyframes driftA{from{transform:translate(0,0)}50%{transform:translate(26px,-22px)}to{transform:translate(0,0)}}
+.softglow{position:absolute;inset:0;pointer-events:none;background:radial-gradient(42% 42% at 50% 55%,rgba(255,225,150,.6),rgba(255,225,150,0) 72%);animation:glowP 3.2s ease-in-out infinite}
+@keyframes glowP{0%,100%{opacity:.45}50%{opacity:.95}}
+.part.tick{animation:tickA 2s ease-in-out infinite;transform-origin:50% 50%}
+@keyframes tickA{0%,48%,100%{transform:rotate(-6deg)}52%,98%{transform:rotate(6deg)}}
 .weed{position:absolute;bottom:0;width:12px;height:38%;background:#4f9e6f;border-radius:50% 50% 0 0;opacity:.65}
 .lane{position:absolute;left:0;right:0;bottom:14%;height:6px;background:#f6f7f8;opacity:.85}
 /* hero + parts */
@@ -273,6 +301,16 @@ canvas.dcv{position:absolute;inset:0;width:100%;height:100%;touch-action:none;di
     <button class="card" data-card="orange"><span class="shape ball" style="--c:#f2a33c"></span>Orange</button>
     <button class="card" data-card="butterfly"><svg viewBox="0 0 100 70"><path d="M50 34 C32 6 10 12 13 32 C16 51 38 50 50 37 Z" fill="#a97be0"/><path d="M50 34 C68 6 90 12 87 32 C84 51 62 50 50 37 Z" fill="#a97be0"/><rect x="47" y="14" width="6" height="44" rx="3" fill="#5b3a86"/><circle cx="44" cy="13" r="3" fill="#5b3a86"/><circle cx="56" cy="13" r="3" fill="#5b3a86"/></svg>Butterfly</button>
     <button class="card" data-card="rabbit"><svg viewBox="0 0 100 70"><ellipse cx="50" cy="46" rx="20" ry="16" fill="#c9a27a"/><circle cx="58" cy="26" r="11" fill="#c9a27a"/><ellipse cx="54" cy="10" rx="4" ry="11" fill="#c9a27a"/><ellipse cx="64" cy="10" rx="4" ry="11" fill="#c9a27a"/><circle cx="62" cy="24" r="2" fill="#12212e"/><path d="M32 52 l-6 10 M68 52 l6 10" stroke="#c9a27a" stroke-width="5" stroke-linecap="round"/></svg>Rabbit</button>
+    <button class="card" data-card="walk"><svg viewBox="0 0 100 70"><circle cx="50" cy="14" r="8" fill="#3b4a5a"/><path d="M50 22v20M50 28l-11 8M50 28l11 8M50 42l-8 18M50 42l8 18" stroke="#3b4a5a" stroke-width="4" stroke-linecap="round" fill="none"/></svg>Walk</button>
+    <button class="card" data-card="jump"><svg viewBox="0 0 100 70"><circle cx="50" cy="16" r="8" fill="#3b4a5a"/><path d="M50 24v18M50 30l-10 6M50 30l10 6M50 42l-7 12M50 42l7 12" stroke="#3b4a5a" stroke-width="4" stroke-linecap="round" fill="none"/><path d="M22 58h56" stroke="#7fbf62" stroke-width="3" stroke-linecap="round" stroke-dasharray="5 6"/></svg>Jump</button>
+    <button class="card" data-card="text"><svg viewBox="0 0 100 70"><text x="50" y="50" font-size="46" font-weight="800" text-anchor="middle" fill="#3b4a5a" font-family="system-ui">Aa</text></svg>Text</button>
+    <button class="card" data-card="stars"><svg viewBox="0 0 100 70"><path d="M36 18l4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1z" fill="#ffe08a"/><path d="M68 34l3 7 8 1-6 6 2 8-7-4-7 4 2-8-6-6 8-1z" fill="#ffe08a"/></svg>Stars</button>
+    <button class="card" data-card="sun"><svg viewBox="0 0 100 70"><circle cx="50" cy="35" r="14" fill="#f2c14e"/><path d="M50 8v8M50 54v8M23 35h8M69 35h8M31 16l6 6M63 48l6 6M69 16l-6 6M37 48l-6 6" stroke="#f2c14e" stroke-width="4" stroke-linecap="round"/></svg>Sun</button>
+    <button class="card" data-card="balloon"><svg viewBox="0 0 100 70"><ellipse cx="50" cy="28" rx="19" ry="22" fill="#e2493f"/><path d="M46 49h8l-4 6z" fill="#a8281f"/><path d="M50 55c6 5-6 9 0 13" fill="none" stroke="#7d5a3a" stroke-width="2.6" stroke-linecap="round"/></svg>Balloon</button>
+    <button class="card" data-card="palm"><svg viewBox="0 0 100 70"><path d="M48 64c0-16 2-28 4-36" stroke="#8a6a45" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M52 28C40 14 22 16 18 26c10-2 18 0 26 6z" fill="#4f9e6f"/><path d="M52 28C64 14 82 16 86 26c-10-2-18 0-26 6z" fill="#4f9e6f"/><path d="M52 26C44 10 34 8 30 12c8 2 14 8 18 16z" fill="#5cb27e"/><path d="M52 26C60 10 70 8 74 12c-8 2-14 8-18 16z" fill="#5cb27e"/></svg>Palm Tree</button>
+    <button class="card" data-card="lamp"><svg viewBox="0 0 100 70"><path d="M50 8l16 20H34z" fill="#f2c14e" stroke="#8a6a2f" stroke-width="3" stroke-linejoin="round"/><path d="M50 28v26M40 62h20" stroke="#8a6a2f" stroke-width="4" stroke-linecap="round"/><circle cx="50" cy="26" r="4" fill="#fff3c4"/></svg>Lamp</button>
+    <button class="card" data-card="icecream"><svg viewBox="0 0 100 70"><path d="M36 34h28L50 66z" fill="#d8a86a" stroke="#b98a4e" stroke-width="3" stroke-linejoin="round"/><circle cx="50" cy="26" r="14" fill="#f7b6c2" stroke="#c4707f" stroke-width="3"/><circle cx="38" cy="32" r="9" fill="#ffe0a3" stroke="#d8a95e" stroke-width="3"/></svg>Ice Cream</button>
+    <button class="card" data-card="clock"><svg viewBox="0 0 100 70"><circle cx="50" cy="35" r="26" fill="#f7f1e3" stroke="#3b4a5a" stroke-width="5"/><path d="M50 35V18" stroke="#3b4a5a" stroke-width="4" stroke-linecap="round"/><path d="M50 35l13 9" stroke="#e2493f" stroke-width="4" stroke-linecap="round"/><circle cx="50" cy="35" r="3" fill="#3b4a5a"/><path d="M50 6v5M50 59v5M21 35h5M74 35h5" stroke="#3b4a5a" stroke-width="3" stroke-linecap="round"/></svg>Clock</button>
     <button class="card" data-card="bicycle"><svg viewBox="0 0 100 70"><circle cx="24" cy="46" r="15" fill="none" stroke="#e2493f" stroke-width="4"/><circle cx="76" cy="46" r="15" fill="none" stroke="#e2493f" stroke-width="4"/><path d="M24 46 L44 22 L62 22 M44 22 L52 46 L76 46 M52 46 L24 46" fill="none" stroke="#e2493f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M62 22 l6 -8" fill="none" stroke="#e2493f" stroke-width="4" stroke-linecap="round"/></svg>Bicycle</button>
   </div>
 </section>
@@ -369,6 +407,16 @@ var CARDS = {
   orange:{name:'Orange', type:'Squash!', fill:'#f2a33c', line:'#c97b1c', scene:'table', moves:['move','scale'], fx:['morph','ripple'], parts:[{l:'Circle',a:'squash'},{l:'Leaf',a:'sway'}]},
   butterfly:{name:'Butterfly', type:'Symmetry!', fill:'#a97be0', line:'#7a4fc0', scene:'grass', mirror:true, moves:['move','rotate','scale'], fx:['ripple','sweep'], parts:[{l:'Wing',a:'wingL'}]},
   rabbit:{name:'Rabbit', type:'Stop Motion!', fill:'#c9a27a', line:'#8a6a45', scene:'grass', stop:true, moves:['move'], fx:[], parts:[{l:'Frame A',a:''},{l:'Frame B',a:''}]},
+  walk:{name:'Walk', type:'Walk!', fill:'#3b4a5a', line:'#22303c', scene:'grass', moves:['move'], fx:['ripple'], parts:[{l:'Body',a:''},{l:'Front Leg',a:'legA'},{l:'Back Leg',a:'legB'}]},
+  jump:{name:'Jump', type:'Jump!', fill:'#3b4a5a', line:'#22303c', scene:'grass', moves:['move'], fx:['burst'], parts:[{l:'Figure',a:'crouch'}]},
+  text:{name:'Text', type:'Typewriter!', fill:'#3b4a5a', line:'#22303c', scene:'wall', moves:['move','scale','opacity'], fx:['mask','circle'], parts:[{l:'Letter',a:'pop'},{l:'Letter',a:'pop',d:'0.45s'},{l:'Letter',a:'pop',d:'0.9s'}]},
+  stars:{name:'Stars', type:'Twinkle!', fill:'#ffe08a', line:'#c9a13a', scene:'night', moves:['move','scale'], fx:['burst'], parts:[{l:'Star',a:'twinkle'},{l:'Star',a:'twinkle',d:'0.6s'}]},
+  sun:{name:'Sun', type:'Rays!', fill:'#f2c14e', line:'#c9932a', scene:'sky', moves:['rotate','scale'], fx:['sweep'], parts:[{l:'Sun',a:'ray'}]},
+  balloon:{name:'Balloon', type:'Float!', fill:'#e2493f', line:'#a8281f', scene:'sky', life:'wind', moves:['move','scale'], fx:['ripple','burst'], parts:[{l:'Balloon',a:'float'},{l:'String',a:''}]},
+  palm:{name:'Palm Tree', type:'Sway!', fill:'#4f9e6f', line:'#2f6a4a', scene:'sky', life:'wind', moves:['rotate','scale'], fx:['ripple'], parts:[{l:'Trunk',a:''},{l:'Leaves',a:'sway'}]},
+  lamp:{name:'Lamp', type:'Glow!', fill:'#f2c14e', line:'#8a6a2f', scene:'wall', life:'glow', moves:['opacity','move'], fx:['sweep','color'], parts:[{l:'Lamp',a:'glow'}]},
+  icecream:{name:'Ice Cream', type:'Stack!', fill:'#f7b6c2', line:'#c4707f', scene:'table', moves:['move','scale'], fx:['burst'], parts:[{l:'Cone',a:''},{l:'Scoop',a:'drop'},{l:'Scoop',a:'drop',d:'0.8s'}]},
+  clock:{name:'Clock', type:'Tick Tock!', fill:'#f7f1e3', line:'#3b4a5a', scene:'wall', life:'tick', moves:['rotate','move'], fx:['sweep'], parts:[{l:'Face',a:''},{l:'Hands',a:'tick'}]},
   bicycle:{name:'Bicycle', type:'Spin!', fill:'#e2493f', line:'#a8281f', scene:'road', moves:['move','rotate'], fx:['sweep','burst'], parts:[{l:'Frame',a:''},{l:'Wheel',a:'spin'},{l:'Wheel',a:'spin'}]}
 };
 var card = 'ball', partIdx = 0, frames = [], starCount = 0, muted = false, cur = 0;
@@ -422,7 +470,7 @@ function paintScene(){
   ['drawStage','moveStage','doneStage'].forEach(function(id){
     var st = document.getElementById(id);
     st.className = 'stage ' + c.scene;
-    Array.prototype.slice.call(st.querySelectorAll('.weed,.lane,.wave,.breeze')).forEach(function(x){ x.parentNode.removeChild(x); });
+    Array.prototype.slice.call(st.querySelectorAll('.weed,.lane,.wave,.breeze,.drift,.softglow')).forEach(function(x){ x.parentNode.removeChild(x); });
     if(c.scene === 'sea'){
       var w1 = document.createElement('div'); w1.className='wave'; st.appendChild(w1);
       var w2 = document.createElement('div'); w2.className='wave w2'; st.appendChild(w2);
@@ -434,10 +482,33 @@ function paintScene(){
     if(c.scene === 'grass'){
       var bz = document.createElement('div'); bz.className='breeze'; st.appendChild(bz);
     }
+    if(c.life === 'wind'){
+      for(var k=0;k<6;k++){
+        var d = document.createElement('i'); d.className = 'drift';
+        d.style.left = (8 + Math.random()*84) + '%';
+        d.style.top = (10 + Math.random()*70) + '%';
+        d.style.animationDelay = (Math.random()*6).toFixed(1) + 's';
+        st.appendChild(d);
+      }
+    }
+    if(c.life === 'glow'){
+      var g = document.createElement('div'); g.className = 'softglow'; st.appendChild(g);
+    }
     if(c.scene === 'road'){
       var l = document.createElement('div'); l.className='lane'; st.appendChild(l);
     }
   });
+}
+
+/* living backgrounds */
+var lifeTimer = null;
+function stopLife(){ if(lifeTimer){ clearInterval(lifeTimer); lifeTimer = null; } }
+function startLife(){
+  stopLife();
+  var c = CARDS[card] || {};
+  if(c.life === 'tick'){
+    lifeTimer = setInterval(function(){ beep(1500, 0.03, 'square', 0.05); }, 1000);
+  }
 }
 
 /* steps */
@@ -590,6 +661,7 @@ function stamp(px, py){
   else return;
   var svg = document.createElementNS('http://www.w3.org/2000/svg','svg');
   svg.setAttribute('class','part ' + (pd.a || ''));
+  if(pd.d) svg.style.animationDelay = pd.d;
   svg.setAttribute('viewBox','0 0 100 100');
   svg.setAttribute('preserveAspectRatio','none');
   svg.setAttribute('data-fill', fill);
@@ -631,6 +703,7 @@ function addPart(){
   var t = document.createElement('canvas'); t.width = Math.round(w*dpr); t.height = Math.round(h*dpr);
   t.getContext('2d').drawImage(cv, Math.round(x*dpr), Math.round(y*dpr), Math.round(w*dpr), Math.round(h*dpr), 0, 0, Math.round(w*dpr), Math.round(h*dpr));
   var im = document.createElement('img'); im.className = 'part ' + (pd.a || '');
+  if(pd.d) im.style.animationDelay = pd.d;
   im.src = t.toDataURL();
   makeLayer(im, x/W*100, y/H*100, w/W*100, h/H*100);
   lastPart = im;
@@ -666,8 +739,10 @@ function show(id){
   say(id);
   hero.style.pointerEvents = (id === 'draw') ? 'none' : 'auto';
   if(id === 'draw'){ document.getElementById('drawStage').appendChild(hero); setTimeout(fitCv, 30); }
-  if(id === 'move'){ document.getElementById('moveStage').appendChild(hero); renderChips(); applyToolsFor(card); }
+  if(id === 'move'){ document.getElementById('moveStage').appendChild(hero); renderChips(); applyToolsFor(card); startLife(); }
+  else stopLife();
   if(id === 'done'){
+    startLife();
     document.getElementById('doneStage').appendChild(hero);
     if(CARDS[card].stop){
       Array.prototype.slice.call(document.querySelectorAll('#parts .part')).forEach(function(p,i){ p.style.opacity = (i === 0) ? '1' : '0'; });
@@ -849,7 +924,8 @@ function pushFrame(fx){
   frames.push({x:T.x, y:T.y, rot:T.rot, sc:T.sc, op:T.op, skew:T.skew, fh:T.fh, fv:T.fv, fx: fx || null, parts: ps});
   if(!fx) fxLabel('Frame ' + frames.length);
   renderChips();
-  if(frames.length >= 2){ document.getElementById('playBtn').disabled = false; document.querySelector('#move [data-next]').disabled = false; }
+  document.getElementById('playBtn').disabled = false;
+  document.querySelector('#move [data-next]').disabled = false;
   return true;
 }
 Array.prototype.slice.call(document.querySelectorAll('.fx')).forEach(function(b){
@@ -902,8 +978,21 @@ function renderChips(){
   for(var i=0;i<6;i++){ var c = document.createElement('span'); c.className='chip'+(i<frames.length?' full':''); c.textContent = i<frames.length?String(i+1):''; el.appendChild(c); }
 }
 function sleep(ms){ return new Promise(function(r){ setTimeout(r, ms); }); }
+async function playOne(){
+  fxLabel('Play');
+  var f = frames[0];
+  T.x=f.x; T.y=f.y; T.rot=f.rot; T.sc=f.sc; T.op=f.op; T.skew=f.skew; T.fh=f.fh; T.fv=f.fv; applyT();
+  hero.style.transition = 'transform .4s ease';
+  await sleep(80);
+  T.sc = f.sc * 1.14; T.y = f.y - 4; applyT(); beep(700,0.07,'square',0.1);
+  await sleep(420);
+  T.sc = f.sc; T.y = f.y; applyT(); beep(520,0.07,'square',0.08);
+  await sleep(420);
+  hero.style.transition = 'none';
+}
 async function playFrames(){
   if(CARDS[card].stop){ return playStop(); }
+  if(frames.length === 1) return playOne();
   if(frames.length < 2) return;
   fxLabel('Play');
   hero.style.transition = 'none';
