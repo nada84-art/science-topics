@@ -245,14 +245,15 @@ hr.soft{border:0;border-top:1px solid var(--line);margin:18px 0}
 .sw{width:52px;height:52px;border-radius:14px;border:2px solid #cfd9e4;cursor:pointer;padding:0}
 .sw.on{outline:3px solid #0f7bd6;outline-offset:2px}
 .fishSvg .p-tail{transform-box:fill-box;transform-origin:100% 50%;transition:transform .3s ease}
-.fishSvg.r-up .p-tail{transform:rotate(-16deg)}
-.fishSvg.r-down .p-tail{transform:rotate(16deg)}
+.fishSvg.r-up .p-tail{transform:rotate(-22deg)}
+.fishSvg.r-down .p-tail{transform:rotate(22deg)}
 .fishSvg .p-tail-ghost{display:none}
 .fishSvg.onion .p-tail-ghost{display:block;opacity:.35;transform-box:fill-box;transform-origin:100% 50%;transform:rotate(-16deg)}
 .expbar{height:12px;border-radius:99px;background:#dfe9f2;overflow:hidden;margin:10px 0 4px}
 .expbar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,#4fb0ff,#0f7bd6);transition:width .3s ease}
 #dragBox{position:absolute;border:2px dashed #0f7bd6;background:rgba(15,123,214,.10);border-radius:50%;display:none;pointer-events:none}
 .scene.touch{cursor:crosshair}
+.scene.dragtail{touch-action:none;-webkit-user-select:none;user-select:none;cursor:grab}
 
 /* ---------- level 2: the car ---------- */
 .car{display:block;width:100%;height:auto}
@@ -310,6 +311,13 @@ hr.soft{border:0;border-top:1px solid var(--line);margin:18px 0}
 .filecard.on b{color:#0b4f8a}
 .bad{animation:shake .3s}
 .swimimg{animation:bob 1.4s ease-in-out infinite alternate}
+/* ---------- visible swimming ---------- */
+.fishSvg.playing .p-tail{animation:wagBig var(--wag,.3s) ease-in-out infinite alternate}
+.fishSvg.playing .p-body,.fishSvg.playing .p-fins,.fishSvg.playing .p-eye{animation:glideFish var(--glide,.6s) ease-in-out infinite alternate}
+@keyframes wagBig{from{transform:rotate(-28deg)}to{transform:rotate(28deg)}}
+@keyframes glideFish{from{transform:translate(-8px,3px)}to{transform:translate(8px,-3px)}}
+.swimimg{animation:swimBig 1.05s ease-in-out infinite alternate}
+@keyframes swimBig{from{transform:translate(-10px,3px) rotate(-2.5deg)}to{transform:translate(10px,-3px) rotate(2.5deg)}}
 .reward{position:fixed;left:50%;top:36%;transform:translate(-50%,-50%);font-size:64px;pointer-events:none;z-index:50;animation:pop .95s ease-out forwards}
 @keyframes pop{0%{opacity:0;transform:translate(-50%,-50%) scale(.4)}30%{opacity:1;transform:translate(-50%,-50%) scale(1.15)}100%{opacity:0;transform:translate(-50%,-95%) scale(1)}}
 </style>
@@ -391,7 +399,7 @@ hr.soft{border:0;border-top:1px solid var(--line);margin:18px 0}
     <button class="btn ghost" data-speed="240">Fast</button>
   </div>
   <button class="btn block" id="tailPlay">▶ Play</button>
-  <p class="hint" id="tailHint">Animation speed: Normal.</p>
+  <p class="hint" id="tailSpeedHint">Animation speed: Normal.</p>
   <div class="navrow"><button class="btn ghost" data-goto="4">Back</button><button class="btn" data-goto="6">Next</button></div>
 </section>
 
@@ -818,32 +826,33 @@ hr.soft{border:0;border-top:1px solid var(--line);margin:18px 0}
   });
 
   /* ---------- play the tail + animation speed ---------- */
-  var tailFish = document.getElementById('tailFish'), tailPlay = document.getElementById('tailPlay'), tailHint = document.getElementById('tailHint');
-  var tailTimer = null, tailStep = 0, tailSpeed = 430;
-  var tailStates = ['r-up', '', 'r-down', ''];
+  var tailFish = document.getElementById('tailFish'), tailPlay = document.getElementById('tailPlay'), tailSpeedHint = document.getElementById('tailSpeedHint');
+  var tailTimer = null, tailSpeed = 430;
+  function setWag(ms){
+    tailFish.style.setProperty('--wag', (ms/1000) + 's');
+    tailFish.style.setProperty('--glide', (ms*2/1000) + 's');
+  }
+  setWag(tailSpeed);
   function tailStop(){
     if(tailTimer){ clearInterval(tailTimer); tailTimer = null; }
-    tailFish.classList.remove('r-up','r-down');
+    tailFish.classList.remove('r-up','r-down','playing');
     tailPlay.textContent = '▶ Play';
   }
   tailPlay.addEventListener('click', function(){
     if(tailTimer){ tailStop(); return; }
     unlockThis(document.querySelector('.screen.active'));
     tailPlay.textContent = 'Stop';
-    tailStep = 0;
-    tailTimer = setInterval(function(){
-      tailFish.classList.remove('r-up','r-down');
-      tailStep = (tailStep + 1) % tailStates.length;
-      if(tailStates[tailStep]) tailFish.classList.add(tailStates[tailStep]);
-    }, tailSpeed);
+    setWag(tailSpeed);
+    tailFish.classList.add('playing');
+    tailTimer = setInterval(function(){}, 1000);
   });
   Array.prototype.slice.call(document.querySelectorAll('[data-speed]')).forEach(function(b){
     b.addEventListener('click', function(){
       tailSpeed = parseInt(b.getAttribute('data-speed'),10);
       Array.prototype.slice.call(document.querySelectorAll('[data-speed]')).forEach(function(x){ x.classList.remove('warm'); });
       b.classList.add('warm');
-      tailHint.textContent = 'Animation speed: ' + b.textContent + '.';
-      if(tailTimer){ clearInterval(tailTimer); tailTimer = null; tailPlay.textContent = '▶ Play'; tailPlay.click(); }
+      tailSpeedHint.textContent = 'Animation speed: ' + b.textContent + '.';
+      if(tailTimer){ clearInterval(tailTimer); tailTimer = null; tailPlay.textContent = '▶ Play'; tailFish.classList.remove('playing'); tailPlay.click(); }
     });
   });
 
@@ -947,7 +956,7 @@ hr.soft{border:0;border-top:1px solid var(--line);margin:18px 0}
     });
     onionFish.classList.remove('onion'); onionBtn.textContent = 'Onion skin: off'; onionHint.textContent = 'Turn it on.';
     eyeFramesFish.classList.remove('closed'); eyeCloseBtn.textContent = '👁 Close the eye on frame 2'; eyeCloseHint.textContent = 'The eye is open on frame 1.';
-    p1Fish.classList.remove('swimimg'); p1Svg.classList.remove('f2'); p1Play.textContent = '▶ Play'; p1Hint.textContent = 'Press Play.';
+    p1Fish.classList.remove('swimimg'); p1Svg.classList.remove('f2','playing'); p1Play.textContent = '▶ Play'; p1Hint.textContent = 'Press Play.';
     zResetOrder();
     fileStop();
     [cardMp3, cardMp4, cardNone].forEach(function(c){ c.classList.remove('on'); });
@@ -1209,16 +1218,22 @@ hr.soft{border:0;border-top:1px solid var(--line);margin:18px 0}
     var sc = document.getElementById(sceneId), fish = document.getElementById(fishId);
     if(!sc || !fish) return;
     var y0 = null;
-    sc.addEventListener('pointerdown', function(e){ y0 = e.clientY; if(sc.setPointerCapture) sc.setPointerCapture(e.pointerId); e.preventDefault(); });
+    function pose(dy){
+      if(Math.abs(dy) < 8) return;
+      fish.classList.remove('r-up','r-down');
+      fish.classList.add(dy < 0 ? 'r-up' : 'r-down');
+    }
+    sc.addEventListener('pointerdown', function(e){ y0 = e.clientY; if(sc.setPointerCapture){ try{ sc.setPointerCapture(e.pointerId); }catch(err){} } e.preventDefault(); });
+    sc.addEventListener('pointermove', function(e){ if(y0 === null) return; e.preventDefault(); pose(e.clientY - y0); });
+    sc.addEventListener('pointercancel', function(){ y0 = null; });
+    sc.addEventListener('pointerleave', function(){ if(y0 !== null) y0 = null; });
     sc.addEventListener('pointerup', function(e){
       if(y0 === null) return;
       var dy = e.clientY - y0; y0 = null;
-      if(Math.abs(dy) < 14) return;
-      var up = dy < 0;
-      fish.classList.remove('r-up','r-down');
-      fish.classList.add(up ? 'r-up' : 'r-down');
+      if(Math.abs(dy) < 8) return;
+      pose(dy);
       var h = document.getElementById(hintId);
-      if(h) h.textContent = up ? 'Your tail goes up.' : 'Your tail goes down.';
+      if(h) h.textContent = dy < 0 ? 'Your tail goes up.' : 'Your tail goes down.';
       unlockThis(document.querySelector('.screen.active'));
     });
   }
@@ -1245,7 +1260,7 @@ hr.soft{border:0;border-top:1px solid var(--line);margin:18px 0}
     } else {
       p1Fish.style.display = 'none'; p1Svg.style.display = '';
       var on = false;
-      p1Timer = setInterval(function(){ on = !on; p1Svg.classList.toggle('f2', on); }, 430);
+      p1Timer = setInterval(function(){ on = !on; p1Svg.classList.toggle('playing', on); }, 430);
     }
     p1Play.textContent = 'Stop';
     p1Hint.textContent = 'It moves!';
@@ -1260,7 +1275,7 @@ hr.soft{border:0;border-top:1px solid var(--line);margin:18px 0}
   var endTimer = null;
   function endStop(){
     if(endTimer){ clearInterval(endTimer); endTimer = null; }
-    endSvg.classList.remove('f2');
+    endSvg.classList.remove('f2','playing');
     endImg.classList.remove('swimimg');
     endPlay.textContent = '▶ Play';
     endHint.textContent = 'Press Play.';
@@ -1278,7 +1293,7 @@ hr.soft{border:0;border-top:1px solid var(--line);margin:18px 0}
     playLine(15);
     var on = false;
     if(endImg.style.display === 'block'){ endImg.classList.add('swimimg'); endTimer = setInterval(function(){}, 1000); }
-    else { endTimer = setInterval(function(){ on = !on; endSvg.classList.toggle('f2', on); }, 430); }
+    else { endTimer = setInterval(function(){ on = !on; endSvg.classList.toggle('playing', on); }, 430); }
   });
 
   /* ---------- menu shows the section ---------- */
