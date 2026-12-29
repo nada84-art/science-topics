@@ -127,6 +127,11 @@ canvas.dcv{position:absolute;inset:0;width:100%;height:100%;touch-action:none;di
 .modes.small .mode svg{width:24px;height:24px}
 .mode b{font-size:11px;font-weight:800}
 #draw .hero{pointer-events:none !important}
+
+.tools{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin-bottom:8px}
+.tool{height:44px;border-radius:12px;border:2px solid var(--line);background:#fff;color:#5b6b7a;display:grid;place-items:center;box-shadow:var(--shadow)}
+.tool svg{width:24px;height:24px}
+.tool.sel{border-color:#0f7bd6;color:#0f7bd6;background:#f2f9ff}
 </style>
 </head>
 <body>
@@ -152,6 +157,13 @@ canvas.dcv{position:absolute;inset:0;width:100%;height:100%;touch-action:none;di
 
 <section class="screen" id="draw">
   <div class="mo"><span class="ava" data-mo></span><div class="bub" data-line="draw"></div><button class="spk" data-spk="draw">&#128266;</button></div>
+  <div class="tools" id="tools">
+    <button class="tool sel" data-tool="free" aria-label="Draw"><svg viewBox="0 0 40 40"><path d="M6 32l4-10 16-16 8 8-16 16z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/></svg></button>
+    <button class="tool" data-tool="circle" aria-label="Circle"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="13" fill="none" stroke="currentColor" stroke-width="3"/></svg></button>
+    <button class="tool" data-tool="square" aria-label="Square"><svg viewBox="0 0 40 40"><rect x="8" y="8" width="24" height="24" rx="4" fill="none" stroke="currentColor" stroke-width="3"/></svg></button>
+    <button class="tool" data-tool="line" aria-label="Line"><svg viewBox="0 0 40 40"><path d="M8 32L32 8" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/></svg></button>
+    <button class="tool" data-tool="triangle" aria-label="Triangle"><svg viewBox="0 0 40 40"><path d="M20 7l13 25H7z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></svg></button>
+  </div>
   <div class="stage" id="drawStage">
     <canvas class="dcv" id="dcv"></canvas>
     <div class="hero" id="hero" style="display:none"><div id="parts"></div></div>
@@ -291,6 +303,28 @@ function renderSteps(){
 
 /* drawing */
 var cv = document.getElementById('dcv'), ctx = cv.getContext('2d');
+var tool = 'free';
+function R0(){ return Math.min(W, H) * 0.115; }
+Array.prototype.slice.call(document.querySelectorAll('.tool')).forEach(function(b){
+  b.addEventListener('click', function(){
+    tool = b.getAttribute('data-tool'); sTick();
+    Array.prototype.slice.call(document.querySelectorAll('.tool')).forEach(function(x){ x.classList.remove('sel'); });
+    b.classList.add('sel');
+  });
+});
+function stamp(px, py){
+  px = Math.max(R0(), Math.min(W-R0(), px)); py = Math.max(R0(), Math.min(H-R0(), py));
+  var c = CARDS[card], R = Math.min(W, H) * 0.105;
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  ctx.beginPath();
+  if(tool === 'circle'){ ctx.arc(px, py, R, 0, Math.PI*2); }
+  else if(tool === 'square'){ ctx.rect(px-R*0.9, py-R*0.9, R*1.8, R*1.8); }
+  else if(tool === 'triangle'){ ctx.moveTo(px, py-R); ctx.lineTo(px+R*0.95, py+R*0.8); ctx.lineTo(px-R*0.95, py+R*0.8); ctx.closePath(); }
+  else if(tool === 'line'){ ctx.moveTo(px-R*1.2, py); ctx.lineTo(px+R*1.2, py); }
+  ctx.fillStyle = c.fill; ctx.fill();
+  ctx.lineWidth = 7; ctx.strokeStyle = c.line; ctx.lineJoin='round'; ctx.lineCap='round'; ctx.stroke();
+  strokes = [{pts: [{x:px-R*1.25, y:py-R*1.25}, {x:px+R*1.25, y:py+R*1.25}]}];
+}
 var dpr = Math.min(window.devicePixelRatio||1,2), strokes = [], drawing = false, W = 0, H = 0;
 function fitCv(){ var r = cv.getBoundingClientRect(); if(!r.width||!r.height) return; W=r.width; H=r.height; cv.width=Math.round(W*dpr); cv.height=Math.round(H*dpr); render(); }
 function pos(e){ var r = cv.getBoundingClientRect(); return {x:e.clientX-r.left, y:e.clientY-r.top}; }
@@ -304,7 +338,15 @@ function render(){
     pathOf(st.pts); ctx.lineWidth = 7; ctx.lineCap='round'; ctx.lineJoin='round'; ctx.strokeStyle = c.line; ctx.stroke();
   });
 }
-cv.addEventListener('pointerdown', function(e){ e.preventDefault(); drawing = true; strokes = [{pts:[pos(e)]}]; if(cv.setPointerCapture) cv.setPointerCapture(e.pointerId); render(); });
+cv.addEventListener('pointerdown', function(e){
+  e.preventDefault();
+  if(tool !== 'free'){
+    var q = pos(e);
+    render(); stamp(q.x, q.y); addPart(); return;
+  }
+  drawing = true; strokes = [{pts:[pos(e)]}];
+  if(cv.setPointerCapture) cv.setPointerCapture(e.pointerId); render();
+});
 cv.addEventListener('pointermove', function(e){ if(!drawing) return; e.preventDefault(); strokes[strokes.length-1].pts.push(pos(e)); render(); });
 function addPart(){
   if(partIdx >= CARDS[card].parts.length) return;
