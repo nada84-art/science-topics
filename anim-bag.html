@@ -113,6 +113,15 @@ canvas.dcv{position:absolute;inset:0;width:100%;height:100%;touch-action:none;di
 @keyframes popA{0%{opacity:0;transform:scale(.4)}18%{opacity:1;transform:scale(1.08)}24%,100%{opacity:1;transform:scale(1)}}
 .drift{position:absolute;width:7px;height:7px;border-radius:50%;background:#fff;opacity:.55;pointer-events:none;animation:driftA 11s linear infinite}
 @keyframes driftA{from{transform:translate(0,0)}50%{transform:translate(26px,-22px)}to{transform:translate(0,0)}}
+.curtain{position:absolute;left:0;right:0;top:0;height:0;z-index:8;pointer-events:none;
+  background:repeating-linear-gradient(90deg,#8e1b24 0 18px,#a8242f 18px 30px,#7d1620 30px 48px),linear-gradient(180deg,#a3222e,#6f121b);
+  transition:height 2.8s cubic-bezier(.42,0,.5,1);box-shadow:0 14px 28px rgba(0,0,0,.35)}
+.curtain::after{content:'';position:absolute;left:0;right:0;bottom:-13px;height:15px;
+  background:repeating-radial-gradient(circle at 13px 0,#8e1b24 0 13px,rgba(0,0,0,0) 13px 26px)}
+.curtain.down{height:100%}
+.curtainTitle{position:absolute;inset:0;display:grid;place-items:center;z-index:9;opacity:0;transition:opacity .8s ease;pointer-events:none;
+  color:#fff6dc;font-weight:900;font-size:clamp(20px,6vw,30px);letter-spacing:.04em;text-shadow:0 3px 12px rgba(0,0,0,.5)}
+.curtainTitle.on{opacity:1}
 .softglow{position:absolute;inset:0;pointer-events:none;background:radial-gradient(42% 42% at 50% 55%,rgba(255,225,150,.6),rgba(255,225,150,0) 72%);animation:glowP 3.2s ease-in-out infinite}
 @keyframes glowP{0%,100%{opacity:.45}50%{opacity:.95}}
 .part.tick{animation:tickA 2s ease-in-out infinite;transform-origin:50% 50%}
@@ -433,6 +442,33 @@ function beep(f,d,type,vol){
   try{ var o=a.createOscillator(), g=a.createGain(); o.type=type||'sine'; o.frequency.value=f; o.connect(g); g.connect(a.destination);
     var t=a.currentTime, v=vol||0.15; g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(v,t+0.012);
     g.gain.exponentialRampToValueAtTime(0.0001,t+d); o.start(t); o.stop(t+d+0.03); }catch(e){}
+}
+function applause(){
+  if(muted) return; var a = acx(); if(!a) return;
+  try{
+    var dur = 2.9, rate = a.sampleRate, buf = a.createBuffer(1, Math.floor(rate*dur), rate), ch = buf.getChannelData(0);
+    for(var k=0;k<40;k++){
+      var start = Math.floor(Math.random()*rate*(dur-0.3));
+      var len = Math.floor(rate*(0.05+Math.random()*0.07));
+      var amp = 0.22 + Math.random()*0.34, i;
+      for(i=0;i<len;i++){ var env = Math.pow(1-i/len, 2.2); ch[start+i] += (Math.random()*2-1)*amp*env; }
+    }
+    var src = a.createBufferSource(); src.buffer = buf;
+    var bp = a.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 1900; bp.Q.value = 0.7;
+    var g = a.createGain(); g.gain.value = 0.55;
+    src.connect(bp); bp.connect(g); g.connect(a.destination); src.start();
+  }catch(e){}
+}
+function dropCurtain(){
+  var st = document.getElementById('doneStage');
+  var c = st.querySelector('.curtain');
+  if(!c){ c = document.createElement('div'); c.className = 'curtain'; st.appendChild(c); }
+  var t = st.querySelector('.curtainTitle');
+  if(!t){ t = document.createElement('div'); t.className = 'curtainTitle'; t.textContent = 'Motion Graphics'; st.appendChild(t); }
+  c.classList.remove('down'); t.classList.remove('on'); void c.offsetWidth;
+  applause();
+  setTimeout(function(){ c.classList.add('down'); }, 80);
+  setTimeout(function(){ t.classList.add('on'); }, 2500);
 }
 function clap(){ [523,659,784,1047].forEach(function(f,i){ setTimeout(function(){ beep(f,0.18,'triangle',0.15); }, i*95); }); }
 function sTick(){ beep(840,0.07,'square',0.1); }
@@ -1026,8 +1062,21 @@ async function playStop(){
   hero.style.transform = base;
 }
 document.getElementById('playBtn').addEventListener('click', function(){ sTick(); playFrames(); });
-document.getElementById('finalPlay').addEventListener('click', async function(){ sTick(); say('done'); await sleep(350); await playFrames(); clap(); });
-document.getElementById('toCards').addEventListener('click', function(){ sTick(); frames = []; renderChips(); show('home'); });
+document.getElementById('finalPlay').addEventListener('click', async function(){
+  sTick(); say('done');
+  var st = document.getElementById('doneStage');
+  var c = st.querySelector('.curtain'), t = st.querySelector('.curtainTitle');
+  if(c) c.classList.remove('down'); if(t) t.classList.remove('on');
+  await sleep(350); await playFrames();
+  await sleep(500); dropCurtain();
+});
+document.getElementById('toCards').addEventListener('click', function(){
+  sTick(); frames = []; renderChips();
+  var st = document.getElementById('doneStage');
+  var c = st.querySelector('.curtain'), t = st.querySelector('.curtainTitle');
+  if(c) c.classList.remove('down'); if(t) t.classList.remove('on');
+  show('home');
+});
 document.getElementById('advBtn').addEventListener('click', function(){
   sTick(); beep(320,0.14,'sine',0.16); setTimeout(function(){ beep(480,0.16,'sine',0.14); }, 110);
   document.getElementById('doors').classList.add('open');
