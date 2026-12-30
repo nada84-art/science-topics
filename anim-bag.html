@@ -53,6 +53,18 @@ header{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.95);border-
 .pathTools input[type=range]{flex:1;accent-color:#0f7bd6}
 #doneAr{direction:rtl;text-align:center;font-size:12.5px;line-height:1.5;color:#41627d;margin:6px 4px 0;display:none}
 #doneAr.on{display:block}
+.compTools{display:none;flex-direction:column;gap:6px;margin-top:5px}
+#draw.compMode .compTools{display:flex}
+#draw.compMode #dcv,#draw.compMode #refShape,#draw.compMode #tools,#draw.compMode .hintrow,
+#draw.compMode #swatchrow,#draw.compMode #partbar,#draw.compMode #pathTools{display:none!important}
+.ctRow{display:flex;align-items:center;gap:7px;font-size:11px;font-weight:800;color:#41627d}
+.ctRow .nm{min-width:52px}
+.ctRow input[type=range]{flex:1;accent-color:#0f7bd6}
+.cbtn{border:1.5px solid #0f7bd6;background:#fff;color:#0f7bd6;font-weight:900;font-size:11.5px;border-radius:9px;padding:5px 9px;height:30px;white-space:nowrap}
+.cbtn.sel{background:#0f7bd6;color:#fff}
+.cbtn.mini{height:24px;padding:2px 7px;font-size:11px;border-radius:7px}
+.crow{display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:800;color:#22455f;background:#f4f9fd;border:1px solid #dbe8f3;border-radius:9px;padding:4px 8px}
+.crow .lbl{flex:1}
 .credit{direction:rtl;text-align:center;font-size:11px;font-weight:600;letter-spacing:.02em;color:#a8b8c6;background:none;border:0;box-shadow:none;margin:12px 0 0;padding:0 0 34px;pointer-events:none;user-select:none}
 #done .credit{margin-top:16px;padding-bottom:34px}
 #toast{position:fixed;left:12px;right:12px;bottom:16px;z-index:60;background:#12212e;color:#fff;border-radius:13px;padding:11px 13px;font-size:13px;font-weight:700;line-height:1.35;box-shadow:0 10px 26px rgba(10,30,50,.35);opacity:0;transform:translateY(12px);transition:opacity .2s,transform .2s;pointer-events:none}
@@ -683,6 +695,18 @@ canvas.dcv{position:absolute;inset:0;width:100%;height:100%;touch-action:none;di
   <div class="credit">ندى بوصي</div>
 </section>
 
+<section class="screen" id="s5">
+  <div class="stageHd">Section 5 &middot; Layers &amp; compositing <span>order &middot; mask &middot; blend &middot; parenting</span></div>
+  <div class="cards" id="cards5">
+    <button class="card" data-card="order"><svg viewBox="0 0 100 70"><rect x="14" y="30" width="34" height="24" rx="3" fill="#7fd1a3"/><rect x="30" y="22" width="34" height="24" rx="3" fill="#e2493f"/><rect x="46" y="14" width="34" height="24" rx="3" fill="#4aa3e8"/></svg>Layer order</button>
+    <button class="card" data-card="mask"><svg viewBox="0 0 100 70"><rect x="10" y="12" width="80" height="46" rx="6" fill="#cfe3f2"/><circle cx="50" cy="35" r="15" fill="#4aa3e8"/></svg>Mask</button>
+    <button class="card" data-card="blend"><svg viewBox="0 0 100 70"><circle cx="38" cy="35" r="18" fill="#f2c14e"/><circle cx="62" cy="35" r="18" fill="#4aa3e8" opacity=".8"/></svg>Blend mode</button>
+    <button class="card" data-card="parent"><svg viewBox="0 0 100 70"><circle cx="30" cy="35" r="6" fill="#12212e"/><rect x="30" y="31" width="34" height="8" rx="4" fill="#e2493f"/><rect x="60" y="24" width="22" height="22" rx="5" fill="#a97be0"/></svg>Parenting</button>
+  </div>
+  <div class="row" style="margin-top:8px"><button class="btn ghost" id="s5Back">&#8962; Cards</button></div>
+  <div class="credit">ندى بوصي</div>
+</section>
+
 <section class="screen" id="draw">
   <div class="mo"><span class="ava" data-mo></span><div class="bub" data-line="draw"></div><button class="spk" data-spk="draw">&#128266;</button></div>
   <div class="tools" id="tools">
@@ -703,6 +727,7 @@ canvas.dcv{position:absolute;inset:0;width:100%;height:100%;touch-action:none;di
     <div class="ptrim"><span>Trim</span><input type="range" id="trimRange" min="0" max="100" value="100"><span id="trimVal">100%</span></div>
     <button class="pbtn" id="drawOnBtn">&#9654; Draw on</button>
   </div>
+  <div class="compTools" id="compTools"></div>
   <div class="swatchrow" id="swatchrow">
     <button data-c="#f78b34" style="background:#f78b34"></button>
     <button data-c="#4aa3e8" style="background:#4aa3e8"></button>
@@ -860,7 +885,22 @@ ribbon:{name:'Ribbon', type:'Path stroke', fill:'#a97be0', line:'#7a4fc0', scene
   will:'flow through', sw:'Blender \u00b7 Curve + bevel',
   ar:'\u0627\u0644\u0645\u0633\u0627\u0631 \u0627\u0644\u0645\u0641\u062a\u0648\u062d \u064a\u064f\u0631\u0633\u0645 \u062e\u0637\u0627\u064b\u060c \u0648\u064a\u064f\u0642\u0637\u0639 \u0641\u064a \u0623\u064a \u0644\u062d\u0638\u0629 \u0645\u0646 \u0637\u0648\u0644\u0647.',
   parts:[{l:'Ribbon'},{l:'Shadow',opt:true}], moves:['move','rotate','scale','opacity'], fx:['mask','circle','sweep','color']},
-
+order:{name:'Layer order', type:'Layer stack', fill:'#4aa3e8', line:'#2c7bb0', scene:'street', sec:5,
+  will:'stack in order', sw:'After Effects \u00b7 Layers panel',
+  ar:'\u062a\u0631\u062a\u064a\u0628 \u0627\u0644\u0637\u0628\u0642\u0627\u062a: \u0627\u0644\u0637\u0628\u0642\u0629 \u0627\u0644\u0639\u0644\u064a\u0627 \u062a\u063a\u0637\u064a \u0645\u0627 \u062a\u062d\u062a\u0647\u0627\u060c \u0648\u062a\u0631\u062a\u064a\u0628\u0647\u0627 \u0647\u0648 \u062a\u0631\u062a\u064a\u0628 \u0627\u0644\u0635\u0648\u0631\u0629.',
+  parts:[{l:'Stack'}], moves:['move','rotate','scale','opacity'], fx:['mask','circle','color']},
+mask:{name:'Mask', type:'Mask reveal', fill:'#4aa3e8', line:'#2c7bb0', scene:'dusk', sec:5,
+  will:'reveal through a mask', sw:'After Effects \u00b7 Track matte + Mask',
+  ar:'\u0627\u0644\u0642\u0646\u0627\u0639: \u064a\u064f\u0638\u0647\u0631 \u062c\u0632\u0621\u0627\u064b \u0645\u0646 \u0627\u0644\u0637\u0628\u0642\u0629 \u062f\u0648\u0646 \u0633\u0648\u0627\u0647\u060c \u0628\u062d\u0633\u0628 \u0634\u0643\u0644 \u0627\u0644\u0642\u0646\u0627\u0639 \u0648\u0645\u0648\u0636\u0639\u0647.',
+  parts:[{l:'Mask'}], moves:['move','scale','opacity'], fx:['mask','circle','color']},
+blend:{name:'Blend mode', type:'Blend modes', fill:'#f2c14e', line:'#c9932a', scene:'night', sec:5,
+  will:'mix two layers', sw:'After Effects \u00b7 Blend modes',
+  ar:'\u0623\u0648\u0636\u0627\u0639 \u0627\u0644\u062f\u0645\u062c: \u062a\u062d\u062f\u062f \u0643\u064a\u0641 \u062a\u062a\u0631\u0627\u0643\u0628 \u0627\u0644\u0637\u0628\u0642\u0627\u062a \u0648\u0623\u064a\u0646 \u062a\u064f\u0636\u0627\u0639\u0641 \u0627\u0644\u0623\u0644\u0648\u0627\u0646.',
+  parts:[{l:'Blend'}], moves:['move','scale','opacity'], fx:['mask','circle','color']},
+parent:{name:'Parenting', type:'Parent & child', fill:'#a97be0', line:'#7a4fc0', scene:'sea', sec:5,
+  will:'follow its parent', sw:'After Effects \u00b7 Parent column',
+  ar:'\u0627\u0644\u062a\u0631\u0628\u064a\u0637: \u0627\u0644\u0637\u0628\u0642\u0629 \u0627\u0644\u0627\u0628\u0646 \u062a\u062a\u0628\u0639 \u0623\u0628\u0627\u0647\u0627 \u0641\u064a \u0627\u0644\u062d\u0631\u0643\u0629 \u062f\u0648\u0646 \u0623\u0646 \u062a\u064f\u062d\u0631\u0651\u0643 \u0628\u0646\u0641\u0633\u0647\u0627.',
+  parts:[{l:'Parent'}], moves:['move','rotate','scale','opacity'], fx:['mask','circle','color']}
 };
 var card = 'ball', partIdx = 0, frames = [], starCount = 0, muted = false, cur = 0;
 var COACH = {
@@ -1655,7 +1695,7 @@ cv.addEventListener('pointerleave', drawEnd);
 window.addEventListener('resize', fitCv);
 
 var hero = document.getElementById('hero');
-var ORDER = ['intro','what','uses','home','principles','s4','draw','move','done'];
+var ORDER = ['intro','what','uses','home','principles','s4','s5','draw','move','done'];
 function show(id){
   var order = ORDER; cur = order.indexOf(id);
   screens.forEach(function(s,k){ s.classList.toggle('on', k === cur); });
@@ -1667,6 +1707,7 @@ function show(id){
   if(tl){
     var n = ((CARDS[card] || {}).sec && (id === 'draw' || id === 'move' || id === 'done')) ? CARDS[card].sec : (SECOF[id] || 1);
     var tk = TASK[id] || {t:'', tag:'', cls:''};
+    if(id === 'draw' && (CARDS[card] || {}).sec === 5) tk = {t:'Do the panel steps to build the composition.', tag:'REQUIRED: 1 step', cls:''};
     var tagEl = document.getElementById('taskTag');
     tagEl.textContent = tk.tag; tagEl.className = 'tag ' + (tk.cls || '');
     document.getElementById('taskText').innerHTML = '<span class="sec">\u00a7' + n + ' ' + COURSE[n-1] + '</span> \u2014 ' + tk.t;
@@ -1691,8 +1732,8 @@ function show(id){
     var dm = document.querySelector('#doneStage .msg'); if(dm) dm.textContent = 'Motion Graphics';
   }
 }
-var BACKTO = {what:'intro', uses:'what', home:'uses', principles:'home', s4:'home', draw:'s4', move:'draw', done:'move'};
-backBtn.addEventListener('click', function(){ sTick(); var b = BACKTO[curScreen()]; show(b || 'home'); });
+var BACKTO = {what:'intro', uses:'what', home:'uses', principles:'home', s4:'home', s5:'home', draw:'s4', move:'draw', done:'move'};
+backBtn.addEventListener('click', function(){ sTick(); var b = BACKTO[curScreen()]; if(curScreen() === 'draw' && (CARDS[card]||{}).sec === 5) b = 's5'; show(b || 'home'); });
 
 Array.prototype.slice.call(document.querySelectorAll('.card')).forEach(function(c){
   c.addEventListener('click', function(){
@@ -1713,6 +1754,9 @@ Array.prototype.slice.call(document.querySelectorAll('.card')).forEach(function(
     var mh = document.getElementById('moveHint'); if(mh) mh.textContent = 'Drag it anywhere';
     T = {x:0,y:0,rot:0,sc:1,op:1,skew:0,fh:1,fv:1}; applyT();
     renderChips(); paintScene(); renderSteps(); applyToolsFor(card); show('draw'); setRef(card); drawGate();
+    var drw = document.getElementById('draw');
+    if(drw) drw.classList.toggle('compMode', isCompCard());
+    if(isCompCard()){ buildComp(card); drawGate(); }
   });
 });
 document.getElementById('clearBtn').addEventListener('click', function(){
@@ -2633,10 +2677,118 @@ function prMark(p, card){
 })();
 document.getElementById('prGo').addEventListener('click', function(){ sTick(); show('home'); });
 document.getElementById('s4Back').addEventListener('click', function(){ sTick(); show('home'); });
+document.getElementById('s5Back').addEventListener('click', function(){ sTick(); show('home'); });
+
+
+/* ===== Section 5: layers & compositing ===== */
+function isCompCard(){ return (CARDS[card] || {}).sec === 5; }
+function compClear(){ var p = document.getElementById('parts'); if(p) p.innerHTML = ''; }
+function compBox(css, l, t, w, h, html){
+  var d = document.createElement('div');
+  d.style.cssText = 'width:100%;height:100%;' + css;
+  if(html) d.innerHTML = html;
+  var lay = makeLayer(d, l, t, w, h);
+  return lay;
+}
+function compDone(){
+  if(partIdx >= CARDS[card].parts.length) return;
+  partIdx++;
+  renderSteps(); drawGate(); reward();
+  document.getElementById('partMsg').textContent = 'Look at it move!';
+  beep(540,0.12,'sine',0.13);
+}
+function buildComp(id){
+  compClear();
+  var hv = document.getElementById('hero'); if(hv) hv.style.display = 'block';
+  var host = document.getElementById('compTools'); if(!host) return;
+  host.innerHTML = '';
+  var api = {done:false};
+  function win(ok){ if(ok && !api.done){ api.done = true; compDone(); } }
+  function row(txt){ var r = document.createElement('div'); r.className = 'crow'; r.innerHTML = '<span class="lbl">' + txt + '</span>'; host.appendChild(r); return r; }
+  function btn(parent, label, cls){ var b = document.createElement('button'); b.className = 'cbtn ' + (cls||''); b.textContent = label; parent.appendChild(b); return b; }
+
+  if(id === 'order'){
+    row('Stack the layers: Blue on top, then Red, then Green.');
+    var cols = {Blue:'#4aa3e8', Red:'#e2493f', Green:'#7fd1a3'};
+    var lay = {};
+    var mk = function(n, l, t){
+      lay[n] = compBox('background:' + cols[n] + ';border-radius:12px;box-shadow:0 4px 10px rgba(10,30,50,.18)',
+        l, t, 40, 32, '<b style="position:absolute;left:8px;top:5px;font-size:11px;color:#0b1b28">' + n + '</b>');
+    };
+    mk('Blue', 34, 16); mk('Red', 26, 30); mk('Green', 18, 44);
+    var names = ['Blue','Red','Green'];
+    names.forEach(function(n){
+      var r = row(n);
+      btn(r, '\u25B2', 'mini').addEventListener('click', function(){ var e = lay[n]; if(e.nextSibling) e.parentNode.insertBefore(e, e.nextSibling.nextSibling); checkOrder(); });
+      btn(r, '\u25BC', 'mini').addEventListener('click', function(){ var e = lay[n]; if(e.previousSibling) e.parentNode.insertBefore(e, e.previousSibling); checkOrder(); });
+    });
+    function checkOrder(){
+      var kids = Array.prototype.slice.call(document.querySelectorAll('#parts .layer')).map(function(e){ return e.textContent.trim().charAt(0); });
+      win(kids.join('') === 'GreenRedBlue' || kids.join('') === 'GRB');
+    }
+  }
+
+  if(id === 'mask'){
+    row('Move the mask to the right and widen it.');
+    var sc = compBox('background:linear-gradient(135deg,#ffd166,#f78b34 45%,#e2493f);border-radius:14px', 8, 18, 84, 60, '');
+    var mX = 30, mS = 26;
+    var apply = function(){ sc.firstChild ? null : null;
+      var p = sc.querySelector('div') || sc;
+      p.style.clipPath = 'circle(' + mS + '% at ' + mX + '% 50%)';
+    };
+    var inner = sc.querySelector('div');
+    if(inner) inner.style.cssText += ';width:100%;height:100%;border-radius:14px';
+    var r1 = row('Mask X'); var i1 = document.createElement('input'); i1.type='range'; i1.min='10'; i1.max='90'; i1.value='30'; r1.appendChild(i1);
+    var r2 = row('Mask size'); var i2 = document.createElement('input'); i2.type='range'; i2.min='10'; i2.max='60'; i2.value='26'; r2.appendChild(i2);
+    var paint = function(){ var tgt = sc.querySelector('div') || sc; tgt.style.clipPath = 'circle(' + mS + '% at ' + mX + '% 50%)'; };
+    i1.addEventListener('input', function(){ mX = +i1.value; paint(); win(mX >= 62 && mS >= 34); });
+    i2.addEventListener('input', function(){ mS = +i2.value; paint(); win(mX >= 62 && mS >= 34); });
+    paint();
+  }
+
+  if(id === 'blend'){
+    row('Pick the blend mode that darkens the overlap.');
+    compBox('background:#f2c14e;border-radius:50%', 22, 22, 44, 46, '');
+    var top = compBox('background:#4aa3e8;border-radius:50%;mix-blend-mode:normal', 40, 28, 44, 46, '');
+    var topInner = top.querySelector('div') || top;
+    var modes = ['normal','multiply','screen','overlay'];
+    var r = row('Blend mode');
+    var bts = {};
+    modes.forEach(function(m){
+      bts[m] = btn(r, m, m === 'normal' ? 'sel' : '');
+      bts[m].addEventListener('click', function(){
+        modes.forEach(function(k){ bts[k].classList.remove('sel'); });
+        bts[m].classList.add('sel');
+        topInner.style.mixBlendMode = m;
+        win(m === 'multiply');
+      });
+    });
+  }
+
+  if(id === 'parent'){
+    row('Rotate the parent: the child must follow.');
+    var par = compBox('background:transparent', 18, 34, 34, 26, '');
+    var pin = par.querySelector('div') || par;
+    pin.innerHTML = '<i style="position:absolute;left:0;top:50%;width:100%;height:9px;margin-top:-4px;background:#e2493f;border-radius:5px"></i>' +
+      '<i style="position:absolute;left:-5px;top:50%;width:16px;height:16px;margin-top:-8px;border-radius:50%;background:#12212e"></i>';
+    pin.style.transformOrigin = '0% 50%';
+    var kid = document.createElement('div');
+    kid.style.cssText = 'position:absolute;left:82%;top:50%;width:38%;height:70%;margin-top:-35%;background:#a97be0;border-radius:8px;border:2px solid #7a4fc0';
+    pin.appendChild(kid);
+    var r3 = row('Parent rotation'); var i3 = document.createElement('input'); i3.type='range'; i3.min='0'; i3.max='90'; i3.value='0'; r3.appendChild(i3);
+    var lbl = document.createElement('span'); lbl.textContent = '0\u00b0'; r3.appendChild(lbl);
+    i3.addEventListener('input', function(){
+      pin.style.transform = 'rotate(' + i3.value + 'deg)';
+      lbl.textContent = i3.value + '\u00b0';
+      win(+i3.value >= 40);
+    });
+  }
+  document.getElementById('partMsg').textContent = 'Do the panel steps';
+}
 
 var COURSE = ['What motion graphics is','12 principles of motion','Animation: keyframes & timeline','Shapes & paths','Layers & compositing','Kinetic type','Modeling','Rigging','Materials','Physics: cloth, soft body, particles','Lighting','Camera','Visual effects','Colour & grading','Sound & sync','Story & storyboard','Rendering & export','Software & careers'];
-var SECOF = {intro:1, what:1, uses:1, principles:2, home:3, s4:4, draw:3, move:3, done:3};
-var SECROW = {1:'what', 2:'principles', 3:'home', 4:'s4'};
+var SECOF = {intro:1, what:1, uses:1, principles:2, home:3, s4:4, s5:5, draw:3, move:3, done:3};
+var SECROW = {1:'what', 2:'principles', 3:'home', 4:'s4', 5:'s5'};
 var SEEN = {};
 var TASK = {
   intro:{t:'Press Start. Nothing else is needed here.', tag:'START', cls:''},
@@ -2644,6 +2796,7 @@ var TASK = {
   uses:{t:'Six real examples. Look, then press Next.', tag:'OPTIONAL', cls:'opt'},
   principles:{t:'Move each principle yourself. All 12 are optional.', tag:'OPTIONAL', cls:'opt'},
   s4:{t:'Four path cards: tap points with the Pen, reshape with Nodes, trim the path.', tag:'FOUR CARDS', cls:'free'},
+  s5:{t:'Four compositing cards: stack layers, mask, blend, parent. Use the panel.', tag:'FOUR CARDS', cls:'free'},
   home:{t:'Pick any card, in any order. Nothing is locked.', tag:'FREE CHOICE', cls:'free'},
   draw:{t:'Draw over the ghost. First part is required, the rest optional.', tag:'REQUIRED: 1 part', cls:''},
   move:{t:'Drag it, add keyframes, then press Play.', tag:'REQUIRED: Play', cls:''},
