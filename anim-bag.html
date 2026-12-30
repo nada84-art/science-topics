@@ -935,7 +935,7 @@ function buildRef(){
       }
       var len = el.getTotalLength ? el.getTotalLength() : 0;
       if(!len) return;
-      var step = Math.max(2, len / 70);
+      var step = Math.max(1, len / 260);
       for(var d = 0; d <= len; d += step){
         var pt = el.getPointAtLength(d);
         var q = pt.matrixTransform(m);
@@ -944,6 +944,7 @@ function buildRef(){
     }catch(e){}
   });
 }
+window.addEventListener('resize', function(){ setTimeout(function(){ var d = document.getElementById('draw'); if(d && d.classList.contains('on')) buildRef(); }, 150); });
 function snapPt(x, y, tol){
   if(!REF.on || !REF.pts.length) return null;
   var lim = (tol || 26), bd = lim * lim, best = null;
@@ -1298,7 +1299,7 @@ function show(id){
   if(COACH[id]) coach(COACH[id]);
   say(id);
   hero.style.pointerEvents = (id === 'draw') ? 'none' : 'auto';
-  if(id === 'draw'){ document.getElementById('drawStage').appendChild(hero); setTimeout(fitCv, 30); }
+  if(id === 'draw'){ document.getElementById('drawStage').appendChild(hero); setTimeout(function(){ fitCv(); buildRef(); }, 30); }
   if(id === 'move'){ document.getElementById('moveStage').appendChild(hero); renderChips(); applyToolsFor(card); startLife(); }
   else stopLife();
   if(id === 'done'){
