@@ -66,6 +66,86 @@ main{flex:1;display:flex;flex-direction:column;width:100%;max-width:900px;margin
 .sizes{display:flex;gap:8px;justify-content:center;margin-top:8px}
 .sizes button{width:54px;height:40px;border-radius:12px;border:2px solid var(--line);background:#fff;font-weight:800;color:var(--ink)}
 .sizes button.sel{border-color:#0f7bd6;background:#f2f9ff}
+.defCard{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 15px;box-shadow:var(--shadow)}
+.defCard h2{margin:0 0 8px;font-size:clamp(18px,5vw,22px);color:#12212e}
+.defCard p{margin:0 0 8px;font-size:13.5px;line-height:1.5;color:#3c5062}
+.defCard p.ar{margin:0;font-size:12.5px;color:#5b7185;direction:rtl;text-align:right;line-height:1.7}
+.defEq{display:flex;align-items:center;gap:8px;justify-content:center;margin:10px 0 4px;font-size:12px;font-weight:900;color:#20536f}
+.defEq b{padding:5px 10px;border-radius:9px;background:#eef6ff;border:1px solid #cfe3f6}
+.demoStage{position:relative;flex:1;min-height:180px;border-radius:14px;overflow:hidden;margin:10px 0 4px;
+  background:linear-gradient(180deg,#e8f4ff,#cfe8fb 62%,#a9d3f0)}
+.demoBall{position:absolute;left:50%;top:14%;width:34px;height:34px;border-radius:50%;background:#f78b34;
+  transform:translateX(-50%);animation:demoB 2.6s ease-in-out infinite}
+@keyframes demoB{0%,12%{top:10%;transform:translateX(-50%) scale(1,1)}
+  45%{top:72%;transform:translateX(-50%) scale(1.12,.88)}
+  52%{top:66%;transform:translateX(-50%) scale(1,1)}
+  88%,100%{top:10%;transform:translateX(-50%) scale(.94,1.06)}}
+.demoBar{position:absolute;left:14%;bottom:12%;width:38%;height:10px;border-radius:6px;background:#0f7bd6;transform-origin:left center;animation:demoBar 2.6s ease-in-out infinite}
+@keyframes demoBar{0%,20%{transform:scaleX(.15)}70%,100%{transform:scaleX(1)}}
+.demoTxt{position:absolute;right:12%;bottom:13%;font-size:13px;font-weight:900;color:#12212e;letter-spacing:.06em;animation:demoT 2.6s ease-in-out infinite}
+@keyframes demoT{0%,45%{opacity:0;transform:translateY(8px)}65%,100%{opacity:1;transform:translateY(0)}}
+.useGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px;flex:1;min-height:0;align-content:start}
+.use{background:#fff;border:1px solid var(--line);border-radius:14px;padding:8px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:5px}
+.use .mini{height:112px;width:100%;position:relative;overflow:hidden;border-radius:10px}
+.use b{font-size:10.5px;font-weight:900;color:#12212e;text-align:center;line-height:1.15}
+.use .mini i,.use .mini span{position:absolute;display:block}
+/* 1 product ad */
+.ad{background:linear-gradient(180deg,#eaf3ff,#d6e8fa)}
+.ad .bottle{left:50%;bottom:12px;width:26px;height:56px;margin-left:-13px;border-radius:9px 9px 7px 7px;
+  background:linear-gradient(100deg,#5aa9e6,#2f7fbe 55%,#5aa9e6);animation:adRot 3s ease-in-out infinite;box-shadow:0 6px 12px rgba(20,60,100,.25)}
+.ad .cap{left:50%;bottom:68px;width:14px;height:9px;margin-left:-7px;border-radius:3px;background:#e2493f}
+.ad .sweep{left:-40%;top:0;bottom:0;width:26px;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.85),rgba(255,255,255,0));
+  transform:skewX(-14deg);animation:adSweep 3s ease-in-out infinite}
+@keyframes adRot{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+@keyframes adSweep{0%,55%{left:-40%}85%,100%{left:110%}}
+/* 2 explainer: pieces assemble */
+.ex{background:linear-gradient(180deg,#eefaf3,#d8f0e2)}
+.ex .p1,.ex .p2,.ex .p3{width:20px;height:20px;border-radius:4px}
+.ex .p1{left:50%;top:34px;margin-left:-30px;background:#1f9d63;animation:exIn1 3.2s ease-in-out infinite}
+.ex .p2{left:50%;top:34px;margin-left:-10px;background:#2fb673;animation:exIn2 3.2s ease-in-out infinite}
+.ex .p3{left:50%;top:34px;margin-left:10px;background:#7fd1a3;border-radius:50%;animation:exIn3 3.2s ease-in-out infinite}
+.ex .base{left:30%;right:30%;bottom:18px;height:6px;border-radius:4px;background:#1f9d63;animation:exBase 3.2s ease-in-out infinite}
+@keyframes exIn1{0%{transform:translate(-40px,-20px);opacity:0}18%,92%{transform:none;opacity:1}100%{opacity:0}}
+@keyframes exIn2{0%,8%{transform:translateY(-34px);opacity:0}26%,92%{transform:none;opacity:1}100%{opacity:0}}
+@keyframes exIn3{0%,16%{transform:translate(40px,-20px);opacity:0}34%,92%{transform:none;opacity:1}100%{opacity:0}}
+@keyframes exBase{0%,34%{transform:scaleX(.2);opacity:0}52%,92%{transform:scaleX(1);opacity:1}100%{opacity:0}}
+/* 3 logo: mark assembles */
+.lg{background:linear-gradient(180deg,#f4f0ff,#e6ddff)}
+.lg .ring{left:50%;top:30px;width:38px;height:38px;margin-left:-19px;border:5px solid #7a4fc0;border-radius:50%;
+  animation:lgRing 3.4s ease-in-out infinite}
+.lg .bar{left:50%;top:42px;width:22px;height:6px;margin-left:-11px;border-radius:3px;background:#a97be0;animation:lgBar 3.4s ease-in-out infinite}
+.lg .dot{left:50%;top:24px;width:9px;height:9px;margin-left:-4.5px;border-radius:50%;background:#f2c14e;animation:lgDot 3.4s ease-in-out infinite}
+@keyframes lgRing{0%{transform:scale(.2);opacity:0}12%{transform:scale(1.12);opacity:1}22%,92%{transform:scale(1);opacity:1}100%{opacity:0}}
+@keyframes lgBar{0%,26%{transform:scaleX(0)}48%,92%{transform:scaleX(1)}100%{opacity:0}}
+@keyframes lgDot{0%,48%{transform:scale(0)}66%,92%{transform:scale(1)}100%{opacity:0}}
+/* 4 titles */
+.tt{background:linear-gradient(180deg,#1d2733,#2b3a4c)}
+.tt .title{left:0;right:0;top:26px;text-align:center;font-size:15px;font-weight:900;color:#fff8e0;letter-spacing:.14em;
+  text-shadow:0 3px 8px rgba(0,0,0,.55);animation:ttUp 3s ease-out infinite}
+.tt .l1{left:22%;right:22%;top:52px;height:3px;background:rgba(255,255,255,.6);border-radius:2px;animation:ttL1 3s ease-out infinite}
+.tt .l2{left:30%;right:30%;top:61px;height:3px;background:rgba(255,255,255,.35);border-radius:2px;animation:ttL2 3s ease-out infinite}
+@keyframes ttUp{0%{transform:translateY(16px);opacity:0}16%,92%{transform:none;opacity:1}100%{opacity:0}}
+@keyframes ttL1{0%,24%{transform:scaleX(0)}48%,92%{transform:scaleX(1)}100%{opacity:0}}
+@keyframes ttL2{0%,34%{transform:scaleX(0)}60%,92%{transform:scaleX(1)}100%{opacity:0}}
+/* 5 app interface */
+.ap{background:linear-gradient(180deg,#eef6ff,#dbeafe)}
+.ap .phone{left:50%;top:8px;width:46px;height:88px;margin-left:-23px;border-radius:9px;background:#12212e;box-shadow:0 6px 14px rgba(18,33,46,.3)}
+.ap .pscreen{left:50%;top:13px;width:38px;height:78px;margin-left:-19px;border-radius:6px;background:#f4f9ff}
+.ap .notif{left:50%;top:20px;width:30px;height:14px;margin-left:-15px;border-radius:5px;background:#fff;box-shadow:0 2px 5px rgba(20,50,80,.25);
+  animation:apNotif 3s ease-out infinite}
+.ap .pbtn{left:50%;top:66px;width:24px;height:11px;margin-left:-12px;border-radius:6px;background:#0f7bd6;animation:apBtn 3s ease-out infinite}
+@keyframes apNotif{0%{transform:translateY(-14px);opacity:0}16%,92%{transform:none;opacity:1}100%{opacity:0}}
+@keyframes apBtn{0%,45%{transform:scale(1)}60%{transform:scale(.88)}75%,100%{transform:scale(1)}}
+/* 6 infographic */
+.ig{background:linear-gradient(180deg,#fff8ec,#ffeccd)}
+.ig .b1,.ig .b2,.ig .b3{width:16px;bottom:12px;border-radius:3px 3px 0 0;transform-origin:bottom}
+.ig .b1{left:22%;background:#f2a33c;animation:igB 2.8s ease-out infinite}
+.ig .b2{left:46%;background:#e2493f;animation:igB 2.8s ease-out infinite .15s}
+.ig .b3{left:70%;background:#1f9d63;animation:igB 2.8s ease-out infinite .3s}
+.ig .n1,.ig .n2,.ig .n3{font-size:8px;font-weight:900;color:#7a4a10;text-align:center;width:20px;animation:igN 2.8s ease-out infinite}
+.ig .n1{left:21%;bottom:66px}.ig .n2{left:45%;bottom:76px}.ig .n3{left:69%;bottom:56px}
+@keyframes igB{0%{height:6px}26%,94%{height:var(--h,40px)}100%{height:6px}}
+@keyframes igN{0%,20%{opacity:0}34%,94%{opacity:1}100%{opacity:0}}
 .stageHd{display:flex;align-items:baseline;gap:8px;margin:10px 0 2px;font-size:13px;font-weight:900;letter-spacing:.06em;color:#0f7bd6;text-transform:uppercase}
 .stageHd span{font-size:10.5px;font-weight:700;color:#7f95a8;letter-spacing:.02em;text-transform:none}
 .locked{margin-top:10px;padding:11px 12px;border-radius:14px;border:1.5px dashed #c7d8e6;background:#f6f9fc;color:#8fa3b4;font-size:12.5px;font-weight:800;display:flex;flex-direction:column;gap:2px}
@@ -360,6 +440,38 @@ canvas.dcv{position:absolute;inset:0;width:100%;height:100%;touch-action:none;di
   </div>
 </section>
 
+<section class="screen" id="what">
+  <div class="defCard">
+    <h2>Motion graphics is design that moves.</h2>
+    <p>A still layout is a poster. Add time and motion and it becomes motion graphics: the idea moves, so the eye follows it.</p>
+    <div class="defEq"><b>Design</b> + <b>Time</b> = <b>Motion Graphics</b></div>
+    <p class="ar">تصميم ثابت + زمن وحركة = موشن جرافيك. هو فن تحريك العناصر لتوصيل الفكرة بحركة مقصودة.</p>
+  </div>
+  <div class="demoStage">
+    <div class="demoBall"></div>
+    <div class="demoBar"></div>
+    <div class="demoTxt">MOVE</div>
+  </div>
+  <div class="coachbar" style="margin-top:6px"><div class="ctext">Watch the loop: the same shapes, still &mdash; until time makes them move.</div></div>
+  <div class="row"><button class="btn" id="whatNext">Next &#8594;</button></div>
+</section>
+
+<section class="screen" id="uses">
+  <div class="defCard" style="padding:12px 14px">
+    <h2 style="font-size:clamp(16px,4.4vw,19px);margin-bottom:4px">Where you see it every day</h2>
+    <p style="margin:0;font-size:12.5px">Six places motion graphics does the talking.</p>
+  </div>
+  <div class="useGrid">
+    <div class="use"><div class="mini ad"><i class="bottle"></i><i class="cap"></i><i class="sweep"></i></div><b>Product ad</b></div>
+    <div class="use"><div class="mini ex"><i class="p1"></i><i class="p2"></i><i class="p3"></i><i class="base"></i></div><b>Explainer video</b></div>
+    <div class="use"><div class="mini lg"><i class="ring"></i><i class="bar"></i><i class="dot"></i></div><b>Logo animation</b></div>
+    <div class="use"><div class="mini tt"><span class="title">FILM</span><i class="l1"></i><i class="l2"></i></div><b>Titles &amp; credits</b></div>
+    <div class="use"><div class="mini ap"><i class="phone"></i><i class="pscreen"></i><i class="notif"></i><i class="pbtn"></i></div><b>App interface</b></div>
+    <div class="use"><div class="mini ig"><i class="b1" style="--h:34px"></i><i class="b2" style="--h:48px"></i><i class="b3" style="--h:26px"></i><span class="n1">24</span><span class="n2">61</span><span class="n3">18</span></div><b>Infographic</b></div>
+  </div>
+  <div class="row"><button class="btn" id="usesNext">Start Stage 1 &#8594;</button></div>
+</section>
+
 <section class="screen" id="home">
   <div class="mo"><span class="ava" data-mo></span><div class="bub" data-line="home"></div><button class="spk" data-spk="home">&#128266;</button></div>
   <div class="stageHd">Stage 1 &middot; Animation <span>keyframes &middot; timing &middot; easing</span></div>
@@ -383,8 +495,12 @@ canvas.dcv{position:absolute;inset:0;width:100%;height:100%;touch-action:none;di
     <button class="card" data-card="bicycle"><svg viewBox="0 0 100 70"><circle cx="24" cy="46" r="15" fill="none" stroke="#e2493f" stroke-width="4"/><circle cx="76" cy="46" r="15" fill="none" stroke="#e2493f" stroke-width="4"/><path d="M24 46 L44 22 L62 22 M44 22 L52 46 L76 46 M52 46 L24 46" fill="none" stroke="#e2493f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M62 22 l6 -8" fill="none" stroke="#e2493f" stroke-width="4" stroke-linecap="round"/></svg>Bicycle</button>
   </div>
   <div class="locked">&#128274; Stage 2 &middot; Modeling <span>primitives &middot; points &amp; edges &middot; extrude &amp; bevel &mdash; Blender / Cinema 4D</span></div>
-  <div class="locked">&#128274; Stage 3 &middot; Materials <span>colour &middot; gloss vs matte &middot; fabric as a material</span></div>
-  <div class="locked">&#128274; Stage 4 &middot; Cloth Simulation <span>drape &middot; folds &middot; settle</span></div>
+  <div class="locked">&#128274; Stage 3 &middot; Rigging <span>armature &middot; parenting &amp; weights &middot; bones instead of layers &middot; IK vs FK</span></div>
+  <div class="locked">&#128274; Stage 4 &middot; Materials <span>colour &middot; gloss vs matte &middot; fabric as a material</span></div>
+  <div class="locked">&#128274; Stage 5 &middot; Cloth Simulation <span>drape &middot; folds &middot; settle</span></div>
+  <div class="locked">&#128274; Stage 6 &middot; Lighting <span>ambient &middot; directional &middot; point &middot; spot &middot; area &middot; key + fill + rim</span></div>
+  <div class="locked">&#128274; Stage 7 &middot; Camera <span>perspective vs orthographic &middot; pan &middot; zoom &middot; dolly &middot; orbit &middot; wide / medium / close-up</span></div>
+  <div class="locked">&#128274; Stage 8 &middot; Rendering <span>frames out &middot; resolution &middot; final output</span></div>
 </section>
 
 <section class="screen" id="draw">
@@ -527,6 +643,15 @@ var CARDS = {
   bicycle:{name:'Bicycle', sw:'After Effects: Rotation + Parent · Cinema 4D: Rotation track', type:'Spin!', will:'spin', fill:'#e2493f', line:'#a8281f', scene:'road', moves:['move','rotate'], fx:['sweep','burst'], parts:[{l:'Frame',a:''},{l:'Wheel',a:'spin'},{l:'Wheel',a:'spin'}]}
 };
 var card = 'ball', partIdx = 0, frames = [], starCount = 0, muted = false, cur = 0;
+var COACH = {
+  intro:'Motion graphics: design that moves. Open the doors.',
+  what:'Design + time = motion graphics. The shapes are still until time moves them.',
+  uses:'Six places motion graphics does the talking.',
+  home:'A 17-card motion graphics studio. Pick a card, draw it, then animate it with keyframes.',
+  draw:'Draw over the ghost. Every shape you add is its own layer.',
+  move:'Drag to pose the drawing. Every pose you stop on becomes a keyframe on the timeline.',
+  done:'That is your animation. Preview it, then the curtain falls.'
+};
 var screens = Array.prototype.slice.call(document.querySelectorAll('.screen'));
 var backBtn = document.getElementById('backBtn'), muteBtn = document.getElementById('muteBtn');
 var bar = document.getElementById('bar'), starN = document.getElementById('starN');
@@ -967,10 +1092,11 @@ window.addEventListener('resize', fitCv);
 
 var hero = document.getElementById('hero');
 function show(id){
-  var order = ['intro','home','draw','move','done']; cur = order.indexOf(id);
+  var order = ['intro','what','uses','home','draw','move','done']; cur = order.indexOf(id);
   screens.forEach(function(s,k){ s.classList.toggle('on', k === cur); });
-  bar.style.width = Math.round((cur+1)/5*100) + '%';
+  bar.style.width = Math.round((cur+1)/order.length*100) + '%';
   backBtn.disabled = (cur === 0);
+  if(COACH[id]) coach(COACH[id]);
   say(id);
   hero.style.pointerEvents = (id === 'draw') ? 'none' : 'auto';
   if(id === 'draw'){ document.getElementById('drawStage').appendChild(hero); setTimeout(fitCv, 30); }
@@ -988,7 +1114,7 @@ function show(id){
     var dm = document.querySelector('#doneStage .msg'); if(dm) dm.textContent = 'Motion Graphics';
   }
 }
-backBtn.addEventListener('click', function(){ sTick(); if(cur>1) show(['intro','home','draw','move'][cur-1]); });
+backBtn.addEventListener('click', function(){ sTick(); if(cur>0) show(['intro','what','uses','home','draw','move'][cur-1]); });
 
 Array.prototype.slice.call(document.querySelectorAll('.card')).forEach(function(c){
   c.addEventListener('click', function(){
@@ -1402,8 +1528,8 @@ document.getElementById('finalPlay').addEventListener('click', async function(){
   var st = document.getElementById('doneStage');
   var c = st.querySelector('.curtain'), t = st.querySelector('.curtainTitle');
   if(c) c.classList.remove('down'); if(t) t.classList.remove('on');
-  await sleep(350); await playFrames();
-  await sleep(500); dropCurtain();
+  await sleep(350); playFrames();
+  coach('<b>Preview</b> \u2014 the same keyframes, played back with easing.');
 });
 document.getElementById('toCards').addEventListener('click', function(){
   sTick(); frames = []; renderChips();
@@ -1412,10 +1538,12 @@ document.getElementById('toCards').addEventListener('click', function(){
   if(c) c.classList.remove('down'); if(t) t.classList.remove('on');
   show('home');
 });
+document.getElementById('whatNext').addEventListener('click', function(){ sTick(); show('uses'); });
+document.getElementById('usesNext').addEventListener('click', function(){ sTick(); show('home'); });
 document.getElementById('advBtn').addEventListener('click', function(){
   sTick(); beep(320,0.14,'sine',0.16); setTimeout(function(){ beep(480,0.16,'sine',0.14); }, 110);
   document.getElementById('doors').classList.add('open');
-  setTimeout(function(){ show('home'); document.getElementById('doors').classList.remove('open'); }, 950);
+  setTimeout(function(){ show('what'); document.getElementById('doors').classList.remove('open'); }, 950);
 });
 document.querySelector('#draw [data-next]').addEventListener('click', function(){ sTick(); show('move'); });
 document.querySelector('#move [data-next]').addEventListener('click', function(){ sTick(); show('done'); });
