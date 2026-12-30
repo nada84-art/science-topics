@@ -55,6 +55,17 @@ main{flex:1;display:flex;flex-direction:column;width:100%;max-width:900px;margin
 .btn{flex:1;min-height:54px;border-radius:14px;border:0;background:var(--accent);color:#fff;font-size:clamp(16px,4.5vw,19px);font-weight:800;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 6px 16px rgba(15,123,214,.28)}
 .btn:active{transform:scale(.98)}.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line);box-shadow:none}
 .btn:disabled{opacity:.5;box-shadow:none}
+#draw [data-next]{background:linear-gradient(180deg,#3d9ef0,#0f7bd6)}
+#draw [data-next]:disabled{opacity:.72;background:linear-gradient(180deg,#9cc9ec,#7fb2da);color:#fff;box-shadow:0 4px 12px rgba(15,123,214,.18)}
+#draw [data-next].ready{box-shadow:0 7px 18px rgba(15,123,214,.38);animation:nextPulse 1.6s ease-in-out infinite}
+@keyframes nextPulse{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+.nextHint{display:none;align-items:center;gap:6px;justify-content:center;margin-top:6px;font-size:12.5px;font-weight:800;color:#5b6b7a;background:#eef3f8;border:1px solid #d3e0ea;border-radius:11px;padding:6px 9px}
+.nextHint.on{display:flex}
+.nextHint b{color:#20536f}
+.nextHint .arh{color:#6b8199;font-weight:700}
+.nextHint.ok{color:#1f7d52;background:#e8f7ef;border-color:#bfe8d4}
+.stp .op{font-size:9.5px;font-weight:800;color:#8aa6bd;margin-left:5px;letter-spacing:.02em}
+.stp.done .op{color:#5fa77f}
 .btn.live{opacity:1}
 .picks{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:9px}
 .pick{background:#fff;border:2px solid var(--line);border-radius:14px;height:64px;display:grid;place-items:center;box-shadow:var(--shadow)}
@@ -478,6 +489,34 @@ canvas.dcv{position:absolute;inset:0;width:100%;height:100%;touch-action:none;di
 .part.wingR{animation:flapR 1.1s ease-in-out infinite alternate;transform-origin:0% 50%}
 @keyframes flapL{from{transform:rotate(0)}to{transform:rotate(-14deg)}}
 @keyframes flapR{from{transform:scaleX(-1) rotate(0)}to{transform:scaleX(-1) rotate(-14deg)}}
+
+/* ---- section 2: 12 principles ---- */
+#principles{padding-bottom:2px}
+.prHead{display:flex;align-items:center;gap:8px;margin:2px 0 8px}
+.prHead b{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#20536f}
+.prHead span{font-size:11.5px;color:var(--muted)}
+.prCount{margin-left:auto;font-size:12px;font-weight:900;color:#1f9d63;background:#e8f7ef;border:1px solid #bfe8d4;border-radius:999px;padding:3px 9px}
+#prList{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:10px;padding:0 2px 14px}
+.pcard{background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:10px 11px 11px;box-shadow:0 4px 12px rgba(18,50,80,.06);transition:border-color .2s,box-shadow .2s}
+.pcard.done{border-color:#5fc79a;box-shadow:0 0 0 3px rgba(31,157,99,.10),0 4px 12px rgba(18,50,80,.06)}
+.pcTop{display:flex;align-items:center;gap:7px}
+.pcNum{width:19px;height:19px;border-radius:50%;background:#eef3f8;color:#5b6b7a;font-size:11px;font-weight:900;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.pcard.done .pcNum{background:#1f9d63;color:#fff}
+.pcName{font-size:14.5px;font-weight:900;color:var(--ink);letter-spacing:.01em}
+.pcSw{margin-left:auto;font-size:9.5px;color:#6b8199;border:1px solid #dbe4ec;border-radius:999px;padding:2px 6px;white-space:nowrap}
+.pcAr{font-size:12px;line-height:1.5;color:#41627d;direction:rtl;text-align:right;margin:4px 0 7px}
+.pcStage{position:relative;height:88px;border-radius:12px;overflow:hidden;background:linear-gradient(180deg,#eaf4fc,#d8e9f6);border:1px solid #cfe0ee}
+.pcStage .gr{position:absolute;left:0;right:0;bottom:0;height:16px;background:#c8dcec}
+.pcCtl{display:flex;align-items:center;gap:9px;margin-top:8px}
+.pcCtl input[type=range]{flex:1;accent-color:#0f7bd6;height:22px}
+.pcCtl .lbl{font-size:10.5px;font-weight:800;color:#5b6b7a;min-width:52px}
+.pcBtn{border:1.5px solid #0f7bd6;background:#fff;color:#0f7bd6;font-weight:900;font-size:12px;border-radius:10px;padding:6px 11px;flex:1}
+.pcBtn.sel{background:#0f7bd6;color:#fff}
+.pcDone{display:none;align-items:center;gap:6px;margin-top:8px;font-size:11.5px;font-weight:900;color:#1f7d52;background:#e8f7ef;border-radius:9px;padding:5px 8px}
+.pcard.done .pcDone{display:flex}
+.pcNote{font-size:11px;color:#7a5b12;background:#fdf3d8;border-radius:9px;padding:5px 8px;margin-top:7px}
+.pcNote.hide{display:none}
+.el{position:absolute;will-change:transform}
 </style>
 </head>
 <body>
@@ -574,6 +613,12 @@ canvas.dcv{position:absolute;inset:0;width:100%;height:100%;touch-action:none;di
   <div class="map" id="courseMap"></div>
 </section>
 
+<section class="screen" id="principles">
+  <div class="prHead"><b>Section 2 &middot; 12 principles of motion</b><span class="prCount" id="prCount">0 / 12</span></div>
+  <div id="prList"></div>
+  <div class="row" style="margin-top:8px"><button class="btn" id="prGo">Back to Stage 1 &#8594;</button></div>
+</section>
+
 <section class="screen" id="draw">
   <div class="mo"><span class="ava" data-mo></span><div class="bub" data-line="draw"></div><button class="spk" data-spk="draw">&#128266;</button></div>
   <div class="tools" id="tools">
@@ -616,6 +661,7 @@ canvas.dcv{position:absolute;inset:0;width:100%;height:100%;touch-action:none;di
   <div class="swLine" id="swLine">In After Effects: Position keyframes</div>
   <div class="steps" id="steps"></div>
   <div class="row"><button class="btn ghost" id="clearBtn">&#8635; Clear</button><button class="btn" data-next disabled>Next &#8594;</button></div>
+  <div class="nextHint" id="nextHint"></div>
 </section>
 
 <section class="screen" id="move">
@@ -989,10 +1035,31 @@ function renderSteps(){
   c.parts.forEach(function(p,i){
     var s = document.createElement('span');
     s.className = 'stp' + (i < partIdx ? ' done' : (i === partIdx ? ' now' : ''));
-    s.textContent = (i+1) + '. ' + p.l;
+    s.innerHTML = (i+1) + '. ' + p.l + (i > 0 ? '<i class="op">optional</i>' : '');
     el.appendChild(s);
   });
   document.getElementById('partMsg').textContent = partIdx < c.parts.length ? ('Draw the ' + c.parts[partIdx].l.toLowerCase()) : 'All done!';
+}
+
+var PARTS_AR = {'Circle':'الدائرة','Line':'الخط','Body':'الجسم','Tail':'الذيل','Eye':'العين','Wheel':'العجلة','Leaf':'الورقة','Wing':'الجناح','Frame A':'الإطار أ','Frame B':'الإطار ب','Front Leg':'الساق الأمامية','Back Leg':'الساق الخلفية','Figure':'الشخص','Letter':'الحرف','Star':'النجمة','Sun':'الشمس','Balloon':'البالون','String':'الخيط','Trunk':'الجذع','Leaves':'الورق','Lamp':'المصباح','Cone':'المخروط','Scoop':'الكرة','Face':'الوجه','Hands':'العقارب','Frame':'الإطار'};
+function drawGate(){
+  var c = CARDS[card] || {parts:[]}, n = c.parts.length;
+  var next = document.querySelector('#draw [data-next]'), hint = document.getElementById('nextHint');
+  if(!next || !hint) return;
+  var ok = partIdx >= 1;                      /* the first part is enough to move on */
+  next.disabled = !ok;
+  next.classList.toggle('ready', ok && partIdx < n);
+  if(!ok){
+    var p = c.parts[0] || {l:'shape'};
+    hint.className = 'nextHint on';
+    hint.innerHTML = 'Still to draw: <b>' + p.l + '</b> <span class="arh">بقي: ' + (PARTS_AR[p.l] || '') + '</span>';
+  } else if(partIdx < n){
+    hint.className = 'nextHint on ok';
+    hint.innerHTML = 'Next is ready — optional: <b>' + c.parts[partIdx].l + '</b>';
+  } else {
+    hint.className = 'nextHint';
+    hint.innerHTML = '';
+  }
 }
 
 /* drawing */
@@ -1021,13 +1088,97 @@ Array.prototype.slice.call(document.querySelectorAll('.tool')).forEach(function(
 function fitCv(){ var r = cv.getBoundingClientRect(); if(!r.width||!r.height) return; W=r.width; H=r.height; cv.width=Math.round(W*dpr); cv.height=Math.round(H*dpr); render(); }
 function pos(e){ var r = cv.getBoundingClientRect(); return {x:e.clientX-r.left, y:e.clientY-r.top}; }
 function pathOf(p){ ctx.beginPath(); ctx.moveTo(p[0].x,p[0].y); for(var i=1;i<p.length;i++) ctx.lineTo(p[i].x,p[i].y); }
+/* ---- smooth stroke engine: resample, smooth, taper, auto-fill ---- */
+function strokeW(){ return Math.max(7, Math.min(W, H) * 0.030); }
+function dedupe(p){
+  if(!p.length) return p;
+  var out = [{x:p[0].x, y:p[0].y}];
+  for(var i=1;i<p.length;i++){ var q = out[out.length-1];
+    if(Math.hypot(p[i].x-q.x, p[i].y-q.y) > 1.5) out.push({x:p[i].x, y:p[i].y}); }
+  if(out.length === 1 && p.length > 1) out.push({x:p[p.length-1].x, y:p[p.length-1].y});
+  return out;
+}
+function resample(p, step){
+  if(p.length < 2) return p.slice();
+  var out = [{x:p[0].x, y:p[0].y}], carry = 0;
+  for(var i=1;i<p.length;i++){
+    var a = p[i-1], b = p[i], d = Math.hypot(b.x-a.x, b.y-a.y);
+    if(d < 0.001) continue;
+    var t = 0;
+    while(carry + (d - t) >= step){
+      t += (step - carry); carry = 0;
+      out.push({x:a.x + (b.x-a.x)*(t/d), y:a.y + (b.y-a.y)*(t/d)});
+    }
+    carry += (d - t);
+  }
+  var last = p[p.length-1], tail = out[out.length-1];
+  if(Math.hypot(last.x-tail.x, last.y-tail.y) > step*0.4) out.push({x:last.x, y:last.y});
+  return out;
+}
+function smoothPts(p, passes){
+  var cur = p.slice(), k, i;
+  for(k=0;k<(passes||2);k++){
+    if(cur.length < 3) break;
+    var nx = cur.map(function(q){ return {x:q.x, y:q.y}; });
+    for(i=1;i<cur.length-1;i++) nx[i] = {x:(cur[i-1].x + cur[i].x*2 + cur[i+1].x)/4, y:(cur[i-1].y + cur[i].y*2 + cur[i+1].y)/4};
+    cur = nx;
+  }
+  return cur;
+}
+function smoothPath(p, closed){
+  var path = new Path2D(), n = p.length;
+  if(n < 2){ path.moveTo(p[0].x, p[0].y); return path; }
+  path.moveTo(p[0].x, p[0].y);
+  if(n === 2){ path.lineTo(p[1].x, p[1].y); if(closed) path.closePath(); return path; }
+  for(var i=0;i<n-1;i++){
+    var p0 = p[i-1] || p[i], p1 = p[i], p2 = p[i+1], p3 = p[i+2] || p[i+1];
+    path.bezierCurveTo(p1.x + (p2.x-p0.x)/6, p1.y + (p2.y-p0.y)/6,
+                       p2.x - (p3.x-p1.x)/6, p2.y - (p3.y-p1.y)/6, p2.x, p2.y);
+  }
+  if(closed) path.closePath();
+  return path;
+}
+function isClosed(p, w){
+  return p.length > 7 && Math.hypot(p[0].x - p[p.length-1].x, p[0].y - p[p.length-1].y) < Math.max(18, w*1.7);
+}
+function ribbon(p, w, col){
+  var n = p.length, L = [], R = [], i;
+  for(i=0;i<n;i++){
+    var a = p[Math.max(0,i-1)], b = p[Math.min(n-1,i+1)];
+    var dx = b.x-a.x, dy = b.y-a.y, len = Math.hypot(dx,dy) || 1;
+    var nx = -dy/len, ny = dx/len, t = i/(n-1);
+    var prof = Math.min(1, t/0.13) * Math.min(1, (1-t)/0.13);        /* soft taper at both ends */
+    var hw = w * (0.26 + 0.74*prof) / 2;
+    L.push({x:p[i].x + nx*hw, y:p[i].y + ny*hw, w:hw});
+    R.push({x:p[i].x - nx*hw, y:p[i].y - ny*hw});
+  }
+  ctx.beginPath(); ctx.moveTo(L[0].x, L[0].y);
+  for(i=1;i<n;i++) ctx.lineTo(L[i].x, L[i].y);
+  for(i=n-1;i>=0;i--) ctx.lineTo(R[i].x, R[i].y);
+  ctx.closePath(); ctx.fillStyle = col; ctx.fill();
+  ctx.beginPath(); ctx.arc(p[0].x, p[0].y, L[0].w, 0, 7); ctx.fill();
+  ctx.beginPath(); ctx.arc(p[n-1].x, p[n-1].y, L[n-1].w, 0, 7); ctx.fill();
+}
 function render(){
   ctx.setTransform(dpr,0,0,dpr,0,0); ctx.clearRect(0,0,W,H);
+  var c = CARDS[card] || {}, baseW = strokeW();
   strokes.forEach(function(st){
-    if(st.pts.length < 2) return;
-    var c = CARDS[card];
-    pathOf(st.pts); ctx.closePath(); ctx.fillStyle = c.fill; ctx.fill();
-    pathOf(st.pts); ctx.lineWidth = 7; ctx.lineCap='round'; ctx.lineJoin='round'; ctx.strokeStyle = c.line; ctx.stroke();
+    var raw = dedupe(st.pts || []);
+    if(!raw.length) return;
+    var col = curFill || c.fill;
+    if(raw.length === 1){
+      ctx.beginPath(); ctx.arc(raw[0].x, raw[0].y, baseW*0.5, 0, 7); ctx.fillStyle = col; ctx.fill(); return;
+    }
+    var pts = smoothPts(resample(raw, 6), 3);
+    if(pts.length < 2){ ribbon(raw, baseW, col); return; }
+    if(isClosed(pts, baseW)){
+      var path = smoothPath(pts, true);
+      ctx.fillStyle = col; ctx.fill(path);
+      ctx.lineWidth = Math.max(1.5, baseW*0.16); ctx.lineJoin = 'round';
+      ctx.strokeStyle = c.line || '#12212e'; ctx.stroke(path);
+    } else {
+      ribbon(pts, baseW, col);
+    }
   });
 }
 var TOOLHINT = {select:'Tap a shape, then drag it', free:'Draw with your finger', circle:'Tap to drop a circle',
@@ -1222,9 +1373,9 @@ function stamp(px, py){
   reward();
   strokes = []; render();
   if(partIdx >= CARDS[card].parts.length){
-    document.querySelector('#draw [data-next]').disabled = false;
     document.getElementById('partMsg').textContent = 'Look at it move!';
   }
+  drawGate();
 }
 cv.addEventListener('pointerdown', function(e){
   e.preventDefault();
@@ -1275,9 +1426,9 @@ function addPart(){
   reward();
   strokes = []; render();
   if(partIdx >= CARDS[card].parts.length){
-    document.querySelector('#draw [data-next]').disabled = false;
     document.getElementById('partMsg').textContent = 'Look at it move!';
   }
+  drawGate();
 }
 function drawEnd(e){
   if(leafActive){ leafEnd(); return; }
@@ -1292,7 +1443,7 @@ window.addEventListener('resize', fitCv);
 
 var hero = document.getElementById('hero');
 function show(id){
-  var order = ['intro','what','uses','home','draw','move','done']; cur = order.indexOf(id);
+  var order = ['intro','what','uses','home','principles','draw','move','done']; cur = order.indexOf(id);
   screens.forEach(function(s,k){ s.classList.toggle('on', k === cur); });
   bar.style.width = Math.round((cur+1)/order.length*100) + '%';
   backBtn.disabled = (cur === 0);
@@ -1328,14 +1479,13 @@ Array.prototype.slice.call(document.querySelectorAll('.card')).forEach(function(
     Array.prototype.slice.call(document.querySelectorAll('.tool')).forEach(function(x){ x.classList.toggle('sel', x.getAttribute('data-tool')==='free'); });
     hintFor('free');
     hero.style.display = 'none';
-    document.querySelector('#draw [data-next]').disabled = true;
     document.querySelector('#move [data-next]').disabled = true;
     document.getElementById('playBtn').disabled = true;
     mode = 'move';
     Array.prototype.slice.call(document.querySelectorAll('.mode')).forEach(function(x){ x.classList.toggle('sel', x.getAttribute('data-mode')==='move'); });
     var mh = document.getElementById('moveHint'); if(mh) mh.textContent = 'Drag it anywhere';
     T = {x:0,y:0,rot:0,sc:1,op:1,skew:0,fh:1,fv:1}; applyT();
-    renderChips(); paintScene(); renderSteps(); applyToolsFor(card); setRef(card); show('draw');
+    renderChips(); paintScene(); renderSteps(); applyToolsFor(card); setRef(card); show('draw'); drawGate();
   });
 });
 document.getElementById('clearBtn').addEventListener('click', function(){
@@ -1344,8 +1494,7 @@ document.getElementById('clearBtn').addEventListener('click', function(){
   partsHost().classList.toggle('picking', tool === 'select'); hintFor(tool);
   if(tool !== 'select'){ document.getElementById('draw').classList.remove('hasSel'); selLayerEl = null; selPartEl = null;
     layerList().forEach(function(l){ l.classList.remove('sel'); }); }
-  document.querySelector('#draw [data-next]').disabled = true;
-  renderSteps();
+  renderSteps(); drawGate();
 });
 
 /* drag + auto frames: 7 transforms (move / rotate / scale / opacity / skew / flipH / flipV) */
