@@ -495,7 +495,7 @@ canvas.dcv{position:absolute;inset:0;width:100%;height:100%;touch-action:none;di
 .prHead{display:flex;align-items:center;gap:8px;margin:2px 0 8px}
 .prHead b{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#20536f}
 .prHead span{font-size:11.5px;color:var(--muted)}
-.prCount{margin-left:auto;font-size:12px;font-weight:900;color:#1f9d63;background:#e8f7ef;border:1px solid #bfe8d4;border-radius:999px;padding:3px 9px}
+.prCount{margin-left:auto;font-size:12px;font-weight:900;color:#1f9d63;background:#e8f7ef;border:1px solid #bfe8d4;border-radius:999px;padding:3px 9px;white-space:nowrap;flex:0 0 auto}
 #prList{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:10px;padding:0 2px 14px}
 .pcard{background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:10px 11px 11px;box-shadow:0 4px 12px rgba(18,50,80,.06);transition:border-color .2s,box-shadow .2s}
 .pcard.done{border-color:#5fc79a;box-shadow:0 0 0 3px rgba(31,157,99,.10),0 4px 12px rgba(18,50,80,.06)}
@@ -775,6 +775,7 @@ var COACH = {
   uses:'Six places motion graphics does the talking.',
   home:'A 17-card motion graphics studio. Pick a card, draw it, then animate it with keyframes.',
   draw:'Draw over the ghost. Every shape you add is its own layer.',
+  principles:'Twelve principles. Move each one yourself, then the badge names it.',
   move:'Drag to pose the drawing. Every pose you stop on becomes a keyframe on the timeline.',
   done:'That is your animation. Preview it, then the curtain falls.'
 };
@@ -1052,10 +1053,10 @@ function drawGate(){
   if(!ok){
     var p = c.parts[0] || {l:'shape'};
     hint.className = 'nextHint on';
-    hint.innerHTML = 'Still to draw: <b>' + p.l + '</b> <span class="arh">بقي: ' + (PARTS_AR[p.l] || '') + '</span>';
+    hint.innerHTML = 'Still to draw: <b>' + p.l + '</b>';
   } else if(partIdx < n){
     hint.className = 'nextHint on ok';
-    hint.innerHTML = 'Next is ready — optional: <b>' + c.parts[partIdx].l + '</b>';
+    hint.innerHTML = 'Next is ready · optional: <b>' + c.parts[partIdx].l + '</b>';
   } else {
     hint.className = 'nextHint';
     hint.innerHTML = '';
@@ -2020,7 +2021,8 @@ function playFrames(){
       if(loopOn){ t0 = now; t = 0; }
       else { applyState(frames[frames.length - 1]); return; }
     }
-    var seg = Math.min(frames.length - 2, Math.floor(t / SEG));
+    if(frames.length < 2){ applyState(frames[0]); return; }
+    var seg = Math.max(0, Math.min(frames.length - 2, Math.floor(t / SEG)));
     var u = (t - seg * SEG) / SEG;
     var a = frames[seg], b = frames[seg + 1];
     var e = easeFn(a.ease || 'linear', u);
@@ -2125,12 +2127,285 @@ document.getElementById('showBtn').addEventListener('click', async function(){
   await sleep(300);
   dropCurtain();
 });
+/* ===== Section 2: the 12 principles of motion ===== */
+var PRDONE = {}, PRD = 0;
+function pel(stage, tag, css, html){ var e = document.createElement(tag); e.className = 'el'; e.style.cssText = css; if(html) e.innerHTML = html; stage.appendChild(e); return e; }
+function prGround(stage){ var g = document.createElement('div'); g.className = 'gr'; stage.appendChild(g); }
+var PR = [
+{ id:'squash', name:'Squash & Stretch', sw:'After Effects \u00b7 Scale KF',
+  ar:'\u064a\u062a\u0641\u0644\u0637\u062d \u0627\u0644\u062c\u0633\u0645 \u0639\u0646\u062f \u0627\u0644\u0647\u0628\u0648\u0637 \u0648\u064a\u062a\u0645\u062f\u062f \u0639\u0646\u062f \u0627\u0644\u0637\u064a\u0631\u0627\u0646\u060c \u0641\u064a\u0628\u062f\u0648 \u062d\u064a\u0627\u064b \u0648\u0630\u0627 \u0648\u0632\u0646.',
+  do:'Drag the ball down to the floor', kind:'range', need:.85,
+  demo:function(st){
+    prGround(st);
+    var sh = pel(st,'div','left:0;top:64px;width:36px;height:8px;border-radius:50%;background:rgba(40,70,100,.20)');
+    var b = pel(st,'div','left:0;top:0;width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#ffb877,#f78b34 58%,#d1641a);transform-origin:50% 100%');
+    return function(v){
+      var drop = Math.min(1, v/.8), k = Math.max(0, (v-.8)/.2);
+      var x = 18 + 210*drop, y = 8 + (62-8-34)*drop;
+      b.style.transform = 'translate('+x+'px,'+y+'px) scale('+(1+.5*k)+','+(1-.42*k)+')';
+      sh.style.transform = 'translate('+(x-1)+'px,'+Math.min(0,(1-k)*18)+'px) scale('+(1+.7*k)+','+(1+.15*k)+')';
+      sh.style.opacity = .2+.5*drop;
+    };
+  }},
+{ id:'anticip', name:'Anticipation', sw:'Animate \u00b7 pose before the action',
+  ar:'\u062a\u064f\u0647\u064a\u0651\u064e\u0623 \u0627\u0644\u062d\u0631\u0643\u0629 \u0627\u0644\u0643\u0628\u064a\u0631\u0629 \u0628\u062d\u0631\u0643\u0629 \u0635\u063a\u064a\u0631\u0629 \u062a\u0633\u0628\u0642\u0647\u0627\u060c \u0641\u064a\u062a\u0648\u0642\u0651\u0639\u0647\u0627 \u0627\u0644\u0645\u0634\u0627\u0647\u062f.',
+  do:'Pull the slider: crouch, then jump', kind:'range', need:.95,
+  demo:function(st){
+    prGround(st);
+    var arc = pel(st,'div','left:110px;top:12px;width:150px;height:52px;border-top:2px dashed #9db9cf;border-radius:50%/100% 100% 0 0;opacity:.9');
+    var f = pel(st,'div','left:0;top:0;width:26px;height:46px;transform-origin:50% 100%');
+    f.innerHTML = '<i style="position:absolute;left:6px;top:0;width:14px;height:14px;border-radius:50%;background:#3b4a5a"></i><i style="position:absolute;left:8px;top:14px;width:10px;height:32px;border-radius:6px;background:#3b4a5a"></i>';
+    return function(v){
+      var crouch = Math.min(1, v/.5), up = Math.max(0,(v-.5)/.5);
+      var sy = 1 - .30*crouch + .10*up, ty = 12*crouch - 30*Math.sin(up*Math.PI*.9);
+      f.style.transform = 'translate('+(118+90*up)+'px,'+(40+ty)+'px) scale(1,'+sy+')';
+    };
+  }},
+{ id:'staging', name:'Staging', sw:'After Effects \u00b7 light + depth',
+  ar:'\u064a\u064f\u0628\u0631\u064e\u0632 \u0627\u0644\u0641\u0643\u0631\u0629 \u0627\u0644\u0631\u0626\u064a\u0633\u064a\u0629 \u0641\u064a \u0627\u0644\u0625\u0637\u0627\u0631\u060c \u0648\u064a\u064f\u062e\u0641\u0651\u064e\u0641 \u0645\u0627 \u062d\u0648\u0644\u0647\u0627 \u0645\u0646 \u062a\u0641\u0627\u0635\u064a\u0644.',
+  do:'Turn the light on', kind:'toggle',
+  demo:function(st){
+    prGround(st);
+    var c1 = pel(st,'div','left:16px;top:26px;width:40px;height:40px;border-radius:9px;background:#8fa8bd;opacity:.55;transform:rotate(-8deg)');
+    var c2 = pel(st,'div','left:240px;top:18px;width:34px;height:52px;border-radius:8px;background:#8fa8bd;opacity:.5;transform:rotate(10deg)');
+    var sub = pel(st,'div','left:126px;top:20px;width:44px;height:52px');
+    sub.innerHTML = '<i style="position:absolute;left:15px;top:0;width:15px;height:15px;border-radius:50%;background:#e2493f"></i><i style="position:absolute;left:11px;top:15px;width:23px;height:38px;border-radius:11px;background:#e2493f"></i>';
+    var spot = pel(st,'div','left:60px;top:-24px;width:180px;height:130px;background:radial-gradient(ellipse at 50% 30%,rgba(255,241,190,.95),rgba(255,241,190,0) 68%);opacity:0');
+    var dim = pel(st,'div','left:0;top:0;right:0;bottom:0;background:#0e2233;opacity:0');
+    return function(on){
+      spot.style.opacity = on?1:0; dim.style.opacity = on?.42:0;
+      sub.style.filter = on?'drop-shadow(0 0 10px rgba(255,230,150,.9))':'none';
+      sub.style.transform = on?'scale(1.06)':'none';
+      c1.style.opacity = on?.18:.55; c2.style.opacity = on?.16:.5;
+    };
+  }},
+{ id:'straight', name:'Straight Ahead vs Pose to Pose', sw:'Animate \u00b7 frame-by-frame vs tween',
+  ar:'\u0625\u0645\u0651\u0627 \u062a\u064f\u0631\u0633\u0645 \u0627\u0644\u062d\u0631\u0643\u0629 \u0625\u0637\u0627\u0631\u0627\u064b \u0625\u062b\u0631 \u0625\u0637\u0627\u0631\u060c \u0648\u0625\u0645\u0651\u0627 \u062a\u064f\u062d\u062f\u0651\u062f \u0627\u0644\u0648\u0636\u0639\u064a\u0627\u062a \u0627\u0644\u0645\u0641\u062a\u0627\u062d\u064a\u0629 \u062b\u0645 \u062a\u064f\u0645\u0644\u0623 \u0628\u064a\u0646\u0647\u0627.',
+  do:'Try both buttons', kind:'both',
+  demo:function(st){
+    prGround(st);
+    var g = document.createElementNS('http://www.w3.org/2000/svg','svg');
+    g.setAttribute('viewBox','0 0 320 88'); g.style.cssText='position:absolute;left:0;top:0;width:100%;height:100%';
+    st.appendChild(g);
+    var dots = [];
+    for(var i=0;i<15;i++){ var c=document.createElementNS('http://www.w3.org/2000/svg','circle'); c.setAttribute('r','4'); c.setAttribute('fill','#0f7bd6'); g.appendChild(c); dots.push(c); }
+    var poses = document.createElementNS('http://www.w3.org/2000/svg','g'); g.appendChild(poses);
+    for(var j=0;j<3;j++){ var e=document.createElementNS('http://www.w3.org/2000/svg','rect'); e.setAttribute('width','16'); e.setAttribute('height','24'); e.setAttribute('rx','6'); e.setAttribute('fill','#1f9d63'); poses.appendChild(e); }
+    var lab = pel(st,'div','right:8px;top:6px;font-size:10px;font-weight:900;color:#20536f;background:rgba(255,255,255,.85);border-radius:6px;padding:2px 6px');
+    return function(mode){
+      var isStraight = (mode === 0);
+      lab.textContent = isStraight ? 'frame by frame' : 'key poses + in-between';
+      dots.forEach(function(c,i){
+        var u=i/14, x = 18+u*270;
+        var y = isStraight ? 62 - u*34 + (i%2?7:-6) : 0;
+        c.setAttribute('cx', x); c.setAttribute('cy', isStraight? y : -20); c.style.opacity = isStraight?1:0;
+      });
+      Array.prototype.slice.call(poses.children).forEach(function(e,i){
+        var u=[0,.5,1][i], x = 18+u*270, y = 62-u*34;
+        e.setAttribute('x', x-8); e.setAttribute('y', y-24); e.style.opacity = isStraight?0:1;
+      });
+    };
+  }},
+{ id:'follow', name:'Follow Through & Overlapping Action', sw:'Blender \u00b7 secondary motion',
+  ar:'\u0644\u0627 \u064a\u062a\u0648\u0642\u0641 \u0643\u0644 \u062c\u0632\u0621 \u0645\u0646 \u0627\u0644\u062c\u0633\u0645 \u0641\u064a \u0627\u0644\u0644\u062d\u0638\u0629 \u0646\u0641\u0633\u0647\u0627\u061b \u062a\u062a\u0628\u0639 \u0627\u0644\u0623\u062c\u0632\u0627\u0621 \u0648\u062a\u062a\u0631\u0627\u0643\u0628 \u062d\u0631\u0643\u0627\u062a\u0647\u0627.',
+  do:'Drag: it stops, the tail keeps going', kind:'range', need:.8,
+  demo:function(st){
+    prGround(st);
+    var head = pel(st,'div','left:0;top:24px;width:30px;height:30px;border-radius:50%;background:#3b4a5a');
+    var tail = [];
+    for(var i=0;i<4;i++){ tail.push(pel(st,'div','left:0;top:34px;width:'+(20-i*3)+'px;height:'+(12-i*1.5)+'px;border-radius:8px;background:#7f97ab')); }
+    return function(v){
+      var hx = 20 + 230*Math.min(1, v/.62);
+      var a = v>.62 ? Math.exp(-(v-.62)*7)*13 : 5;
+      head.style.transform = 'translate('+hx+'px,0)';
+      tail.forEach(function(e,i){
+        var off = (i+1)*17, wob = Math.sin(v*11 + i*.7)*a*(1+i*.25);
+        e.style.transform = 'translate('+(hx-off+wob)+'px,'+(i*2.2)+'px) rotate('+(wob*.9)+'deg)';
+      });
+    };
+  }},
+{ id:'slowin', name:'Slow In & Slow Out', sw:'After Effects \u00b7 Easy Ease (F9)',
+  ar:'\u062a\u0628\u062f\u0623 \u0627\u0644\u062d\u0631\u0643\u0629 \u0648\u062a\u0646\u062a\u0647\u064a \u0628\u062a\u0628\u0627\u0637\u0624\u060c \u0641\u062a\u0623\u062a\u064a \u0637\u0628\u064a\u0639\u064a\u0629 \u0644\u0627 \u0622\u0644\u064a\u0629.',
+  do:'Drag: watch the spacing', kind:'range', need:.85,
+  demo:function(st){
+    prGround(st);
+    var tr = pel(st,'div','left:16px;top:44px;width:280px;height:2px;background:#b9cfe0');
+    var g = document.createElementNS('http://www.w3.org/2000/svg','svg');
+    g.setAttribute('viewBox','0 0 320 88'); g.style.cssText='position:absolute;left:0;top:0;width:100%;height:100%'; st.appendChild(g);
+    var marks = [];
+    for(var i=0;i<=8;i++){ var r=document.createElementNS('http://www.w3.org/2000/svg','rect'); r.setAttribute('width','2'); r.setAttribute('height','10'); r.setAttribute('y','52'); r.setAttribute('fill','#8aa6bd'); g.appendChild(r); marks.push(r); }
+    var dot = pel(st,'div','left:0;top:30px;width:22px;height:22px;border-radius:50%;background:#e2493f');
+    return function(v){
+      var e = v<.5 ? 2*v*v : 1-Math.pow(-2*v+2,2)/2;
+      dot.style.transform = 'translate('+(16+e*266)+'px,0)';
+      marks.forEach(function(r,i){ var u=i/8, eu = u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2; r.setAttribute('x', 16+eu*266); });
+    };
+  }}
+];
+
+var PR2 = [
+{ id:'arcs', name:'Arcs', sw:'After Effects \u00b7 motion path',
+  ar:'\u062a\u0633\u064a\u0631 \u0627\u0644\u062d\u0631\u0643\u0629 \u0627\u0644\u0637\u0628\u064a\u0639\u064a\u0629 \u0639\u0644\u0649 \u0623\u0642\u0648\u0627\u0633\u060c \u0644\u0627 \u0639\u0644\u0649 \u062e\u0637\u0648\u0637 \u0645\u0633\u062a\u0642\u064a\u0645\u0629.',
+  do:'Drag the ball across', kind:'range', need:.85,
+  demo:function(st){
+    prGround(st);
+    var g = document.createElementNS('http://www.w3.org/2000/svg','svg');
+    g.setAttribute('viewBox','0 0 320 88'); g.style.cssText='position:absolute;left:0;top:0;width:100%;height:100%'; st.appendChild(g);
+    var chord = document.createElementNS('http://www.w3.org/2000/svg','line');
+    chord.setAttribute('x1','22'); chord.setAttribute('y1','60'); chord.setAttribute('x2','292'); chord.setAttribute('y2','60');
+    chord.setAttribute('stroke','#a9c2d6'); chord.setAttribute('stroke-width','2'); chord.setAttribute('stroke-dasharray','5 6'); g.appendChild(chord);
+    var arcp = document.createElementNS('http://www.w3.org/2000/svg','path');
+    arcp.setAttribute('d','M22 60 Q157 -12 292 60'); arcp.setAttribute('fill','none'); arcp.setAttribute('stroke','#9db9cf');
+    arcp.setAttribute('stroke-width','2'); arcp.setAttribute('stroke-dasharray','2 5'); g.appendChild(arcp);
+    var b = pel(st,'div','left:0;top:0;width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#ffb877,#f78b34 60%,#d1641a)');
+    return function(v){
+      var t = v, x = 22 + 270*t, y = 60 + (2*(1-t)*t*(-72)) + (t*t*0);
+      b.style.transform = 'translate('+(x-11)+'px,'+(y-11)+'px)';
+    };
+  }},
+{ id:'secondary', name:'Secondary Action', sw:'Blender \u00b7 accessory follow',
+  ar:'\u062d\u0631\u0643\u0629 \u062b\u0627\u0646\u064a\u0629 \u0635\u063a\u064a\u0631\u0629 \u062a\u062f\u0639\u0645 \u0627\u0644\u062d\u0631\u0643\u0629 \u0627\u0644\u0623\u0633\u0627\u0633\u064a\u0629 \u0648\u0644\u0627 \u062a\u0646\u0627\u0641\u0633\u0647\u0627.',
+  do:'Drag: jump, and the scarf follows', kind:'range', need:.85,
+  demo:function(st){
+    prGround(st);
+    var body = pel(st,'div','left:0;top:0;width:30px;height:30px;border-radius:50%;background:#3b4a5a');
+    var s1 = pel(st,'div','left:0;top:0;width:22px;height:7px;border-radius:5px;background:#e2493f');
+    var s2 = pel(st,'div','left:0;top:0;width:18px;height:6px;border-radius:5px;background:#c33a31');
+    return function(v){
+      var up = Math.sin(Math.min(1,v)*Math.PI);
+      var x = 40 + v*190, y = 44 - up*30;
+      body.style.transform = 'translate('+x+'px,'+y+'px)';
+      var lag = Math.sin(Math.min(1,v)*Math.PI*2.2)*8*(1-Math.min(1,v)*.4);
+      s1.style.transform = 'translate('+(x-20+lag)+'px,'+(y+8+lag*.5)+'px) rotate('+(lag*1.6)+'deg)';
+      s2.style.transform = 'translate('+(x-37+lag*1.4)+'px,'+(y+12+lag*.9)+'px) rotate('+(lag*2.4)+'deg)';
+    };
+  }},
+{ id:'timing', name:'Timing', sw:'After Effects \u00b7 keyframe spacing',
+  ar:'\u0627\u0644\u0632\u0645\u0646 \u0628\u064a\u0646 \u0627\u0644\u0648\u0636\u0639\u064a\u0627\u062a \u0647\u0648 \u0627\u0644\u0630\u064a \u064a\u0645\u0646\u062d \u0627\u0644\u062d\u0631\u0643\u0629 \u062b\u0642\u0644\u0647\u0627 \u0648\u0645\u0639\u0646\u0627\u0647\u0627.',
+  do:'Drag: same distance, two speeds', kind:'range', need:.85,
+  demo:function(st){
+    prGround(st);
+    var a = pel(st,'div','left:0;top:16px;width:20px;height:20px;border-radius:5px;background:#0f7bd6');
+    var b = pel(st,'div','left:0;top:50px;width:20px;height:20px;border-radius:50%;background:#1f9d63');
+    var la = pel(st,'div','left:8px;top:4px;font-size:9.5px;font-weight:900;color:#0f7bd6','6 poses');
+    var lb = pel(st,'div','left:8px;top:38px;font-size:9.5px;font-weight:900;color:#1f9d63','24 frames');
+    return function(v){
+      var steps = 6, snap = Math.round(v*(steps-1))/(steps-1);
+      a.style.transform = 'translate('+(14+snap*268)+'px,0)';
+      b.style.transform = 'translate('+(14+v*268)+'px,0)';
+    };
+  }},
+{ id:'exagger', name:'Exaggeration', sw:'Cinema 4D \u00b7 pushed pose',
+  ar:'\u062a\u064f\u0636\u062e\u0651\u064e\u0645 \u0627\u0644\u062d\u0631\u0643\u0629 \u0642\u0644\u064a\u0644\u0627\u064b \u062d\u062a\u0651\u0649 \u062a\u064f\u0642\u0631\u0623 \u0628\u0648\u0636\u0648\u062d\u060c \u0645\u0646 \u063a\u064a\u0631 \u0623\u0646 \u062a\u0641\u0642\u062f \u0635\u062f\u0642\u0647\u0627.',
+  do:'Drag to push the pose', kind:'range', need:.85,
+  demo:function(st){
+    prGround(st);
+    var f = pel(st,'div','left:120px;top:10px;width:60px;height:60px;transform-origin:50% 100%');
+    f.innerHTML = '<i style="position:absolute;left:16px;top:0;width:28px;height:28px;border-radius:50%;background:#f7b6c2;border:2.5px solid #c4707f"></i>'+
+      '<i style="position:absolute;left:12px;top:26px;width:36px;height:36px;border-radius:14px;background:#4a90d9;border:2.5px solid #2c6394"></i>'+
+      '<i style="position:absolute;left:21px;top:9px;width:5px;height:5px;border-radius:50%;background:#12212e"></i>'+
+      '<i style="position:absolute;left:34px;top:9px;width:5px;height:5px;border-radius:50%;background:#12212e"></i>'+
+      '<i style="position:absolute;left:24px;top:18px;width:12px;height:6px;border-bottom:2.5px solid #12212e;border-radius:0 0 12px 12px"></i>';
+    return function(v){
+      var sy = 1 + v*0.95, sx = 1 - v*0.34;
+      f.style.transform = 'scale('+sx+','+sy+')';
+      f.style.filter = v>.8 ? 'drop-shadow(0 3px 0 rgba(0,0,0,.12))' : 'none';
+    };
+  }},
+{ id:'solid', name:'Solid Drawing', sw:'Blender \u00b7 form study',
+  ar:'\u064a\u064f\u0631\u0633\u0645 \u0627\u0644\u062c\u0633\u0645 \u0628\u062d\u062c\u0645\u0647 \u0648\u0648\u0632\u0646\u0647 \u0648\u0645\u0646\u0638\u0648\u0631\u0647\u060c \u0641\u064a\u0628\u062f\u0648 \u0645\u062c\u0633\u0651\u0645\u0627\u064b \u0644\u0627 \u0645\u0633\u0637\u062d\u0627\u064b.',
+  do:'Drag to turn the form', kind:'range', need:.8,
+  demo:function(st){
+    prGround(st);
+    var c = pel(st,'div','left:130px;top:8px;width:60px;height:64px;transform-origin:50% 50%');
+    c.innerHTML = '<i style="position:absolute;left:0;top:6px;width:60px;height:52px;border-radius:0 0 30px 30px/0 0 12px 12px;background:linear-gradient(90deg,#8fb2cc,#e8f2fa 42%,#9dbdd6);border:2px solid #6f93ad"></i>'+
+      '<i style="position:absolute;left:0;top:0;width:60px;height:18px;border-radius:50%;background:linear-gradient(90deg,#a7c6dd,#f2f9ff 45%,#a7c6dd);border:2px solid #6f93ad"></i>';
+    return function(v){
+      var ang = v*Math.PI*0.95, sx = Math.cos(ang);
+      c.style.transform = 'scaleX('+(sx<0?-sx*0.9:sx)+')';
+      c.style.filter = 'brightness('+(1-0.22*Math.abs(Math.sin(ang)))+')';
+    };
+  }},
+{ id:'appeal', name:'Appeal', sw:'After Effects \u00b7 character design',
+  ar:'\u062c\u0627\u0630\u0628\u064a\u0629 \u0627\u0644\u0634\u0643\u0644 \u062a\u062c\u0639\u0644 \u0627\u0644\u0639\u064a\u0646 \u062a\u062d\u0628 \u0645\u062a\u0627\u0628\u0639\u062a\u0647: \u0628\u0633\u0627\u0637\u0629\u060c \u0648\u062a\u0646\u0627\u0633\u0628\u060c \u0648\u0634\u062e\u0635\u064a\u0629.',
+  do:'Tap the one the eye likes', kind:'pick',
+  demo:function(st){
+    var mk = function(x, round, col, tilt){
+      var d = pel(st,'div','left:'+x+'px;top:14px;width:62px;height:60px;cursor:pointer');
+      var r = round ? '30px' : '4px';
+      d.innerHTML = '<i style="position:absolute;left:6px;top:0;width:50px;height:50px;border-radius:'+r+';background:'+col+';display:block;transform:rotate('+tilt+'deg)"></i>'+
+        (round
+          ? '<i style="position:absolute;left:20px;top:16px;width:7px;height:9px;border-radius:50%;background:#12212e"></i><i style="position:absolute;left:35px;top:15px;width:6px;height:8px;border-radius:50%;background:#12212e"></i><i style="position:absolute;left:22px;top:28px;width:16px;height:8px;border-bottom:3px solid #12212e;border-radius:0 0 14px 14px"></i>'
+          : '<i style="position:absolute;left:20px;top:16px;width:9px;height:3px;background:#12212e"></i><i style="position:absolute;left:35px;top:16px;width:9px;height:3px;background:#12212e"></i><i style="position:absolute;left:22px;top:30px;width:18px;height:3px;background:#12212e"></i>');
+      return d;
+    };
+    var stiff = mk(48, false, '#9aa9b6', 0), nice = mk(190, true, '#f78b34', -7);
+    var lab1 = pel(st,'div','left:48px;top:78px;font-size:9.5px;font-weight:900;color:#7d95a8','stiff');
+    var lab2 = pel(st,'div','left:196px;top:78px;font-size:9.5px;font-weight:900;color:#c9530f','alive');
+    return { pick:function(el, onNice){
+      if(onNice){ nice.style.filter = 'drop-shadow(0 0 10px rgba(247,139,52,.55))'; stiff.style.opacity = .45; }
+      else { stiff.style.outline = '2px dashed #c33a31'; }
+    }};
+  }}
+];
+
+
+var PRALL = PR.concat(PR2);
+function prMark(p, card){
+  if(PRDONE[p.id]) return;
+  PRDONE[p.id] = true; card.classList.add('done');
+  var n = Object.keys(PRDONE).length;
+  var cnt = document.getElementById('prCount'); if(cnt) cnt.textContent = n + ' / 12';
+  var row = document.querySelector('.mapRow[data-i="1"] span'); if(row) row.textContent = 'OPEN \u00b7 ' + n + '/12';
+  coach('<b>' + p.name + '</b> \u2014 ' + p.ar);
+  beep(560,0.12,'sine',0.13);
+}
+(function buildPrinciples(){
+  var host = document.getElementById('prList'); if(!host) return;
+  PRALL.forEach(function(p, i){
+    var c = document.createElement('div'); c.className = 'pcard'; c.setAttribute('data-pr', p.id);
+    c.innerHTML = '<div class="pcTop"><span class="pcNum">' + (i+1) + '</span><span class="pcName">' + p.name + '</span><span class="pcSw">' + p.sw + '</span></div><div class="pcAr">' + p.ar + '</div><div class="pcStage"></div>';
+    var st = c.querySelector('.pcStage');
+    var out = p.demo(st);
+    var ctl = document.createElement('div'); ctl.className = 'pcCtl';
+    if(p.kind === 'range'){
+      var lb = document.createElement('span'); lb.className = 'lbl'; lb.textContent = p.do; ctl.appendChild(lb);
+      var r = document.createElement('input'); r.type = 'range'; r.min = '0'; r.max = '100'; r.value = '0';
+      ctl.appendChild(r);
+      r.addEventListener('input', function(){ var v = +r.value/100; out(v); if(v >= (p.need || .9)) prMark(p, c); });
+      out(0);
+    } else if(p.kind === 'toggle'){
+      var b = document.createElement('button'); b.className = 'pcBtn'; b.textContent = p.do; var on = false;
+      b.addEventListener('click', function(){ on = !on; b.classList.toggle('sel', on); b.textContent = on ? 'Light on' : p.do; out(on); if(on) prMark(p, c); });
+      ctl.appendChild(b); out(false);
+    } else if(p.kind === 'both'){
+      var tried = {}; var mk = function(txt, mode){
+        var b2 = document.createElement('button'); b2.className = 'pcBtn'; b2.textContent = txt;
+        b2.addEventListener('click', function(){ tried[mode] = 1; b2.classList.add('sel'); out(mode); if(tried[0] && tried[1]) prMark(p, c); });
+        ctl.appendChild(b2);
+      };
+      mk('Straight ahead', 0); mk('Pose to pose', 1); out(0);
+    } else if(p.kind === 'pick'){
+      Array.prototype.slice.call(st.children).forEach(function(el, idx){
+        el.addEventListener('click', function(){ out.pick(el, idx === 1); if(idx === 1) prMark(p, c); });
+      });
+    }
+    c.appendChild(ctl);
+    var dn = document.createElement('div'); dn.className = 'pcDone'; dn.innerHTML = '&#10003; You did it \u2014 <b>' + p.name + '</b>';
+    c.appendChild(dn);
+    host.appendChild(c);
+  });
+})();
+document.getElementById('prGo').addEventListener('click', function(){ sTick(); show('home'); });
+
 var COURSE = ['What motion graphics is','12 principles of motion','Animation: keyframes & timeline','Shapes & paths','Layers & compositing','Kinetic type','Modeling','Rigging','Materials','Physics: cloth, soft body, particles','Lighting','Camera','Visual effects','Colour & grading','Sound & sync','Story & storyboard','Rendering & export','Software & careers'];
 (function(){
   var host = document.getElementById('courseMap'); if(!host) return;
   host.innerHTML = COURSE.map(function(t, i){
-    return '<div class="mapRow' + (i === 2 ? ' on' : '') + '"><div class="num">' + (i + 1) + '</div><b>' + t + '</b><span>' + (i === 2 ? 'OPEN' : 'LOCKED') + '</span></div>';
+    return '<div class="mapRow' + (i === 2 ? ' on' : '') + (i === 1 ? ' link' : '') + '" data-i="' + i + '"><div class="num">' + (i + 1) + '</div><b>' + t + '</b><span>' + (i === 2 ? 'OPEN' : (i === 1 ? 'OPEN \u00b7 0/12' : 'LOCKED')) + '</span></div>';
   }).join('');
+  var r2 = host.querySelector('.mapRow[data-i="1"]');
+  if(r2){ r2.style.cursor = 'pointer'; r2.addEventListener('click', function(){ sTick(); show('principles'); }); }
 })();
 (function(){
   var d = document.getElementById('dust');
