@@ -41,6 +41,18 @@ header{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.95);border-
 .mapRow:active{transform:scale(.995)}
 .mapRow .chk{margin-left:auto;font-size:11px;font-weight:900;color:#1f9d63}
 .mapRow .soon{font-size:9.5px;font-weight:900;letter-spacing:.04em;color:#8aa6bd;border:1px solid #dbe4ec;border-radius:999px;padding:2px 6px}
+.pathTools{display:none;align-items:center;gap:6px;margin-top:5px;flex-wrap:nowrap}
+#tools.pathRow{display:flex;overflow-x:auto;gap:5px;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:2px}
+#tools.pathRow::-webkit-scrollbar{display:none}
+#tools.pathRow .tool{flex:0 0 54px}
+.pathTools.on{display:flex}
+.pathTools .pbtn{border:1.5px solid #0f7bd6;background:#fff;color:#0f7bd6;font-weight:900;font-size:11.5px;line-height:18px;border-radius:9px;padding:4px 8px;flex:0 0 auto;height:30px;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center}
+.pathTools .pbtn.sel{background:#0f7bd6;color:#fff}
+.pathTools .ptrim{flex:1 1 0;display:flex;align-items:center;gap:6px;font-size:10.5px;font-weight:800;color:#41627d;min-width:0}
+.pathTools .ptrim span:last-child{min-width:32px;text-align:right;flex:0 0 32px}
+.pathTools input[type=range]{flex:1;accent-color:#0f7bd6}
+#doneAr{direction:rtl;text-align:center;font-size:12.5px;line-height:1.5;color:#41627d;margin:6px 4px 0;display:none}
+#doneAr.on{display:block}
 .credit{direction:rtl;text-align:center;font-size:11px;font-weight:600;letter-spacing:.02em;color:#a8b8c6;background:none;border:0;box-shadow:none;margin:12px 0 0;padding:0 0 34px;pointer-events:none;user-select:none}
 #done .credit{margin-top:16px;padding-bottom:34px}
 #toast{position:fixed;left:12px;right:12px;bottom:16px;z-index:60;background:#12212e;color:#fff;border-radius:13px;padding:11px 13px;font-size:13px;font-weight:700;line-height:1.35;box-shadow:0 10px 26px rgba(10,30,50,.35);opacity:0;transform:translateY(12px);transition:opacity .2s,transform .2s;pointer-events:none}
@@ -524,7 +536,7 @@ canvas.dcv{position:absolute;inset:0;width:100%;height:100%;touch-action:none;di
 /* ---- section 2: 12 principles ---- */
 #principles{padding-bottom:2px}
 #home{overflow-y:auto;-webkit-overflow-scrolling:touch;padding-bottom:8px}
-#draw .stage{min-height:clamp(200px,33vh,320px)}
+#draw .stage{min-height:clamp(190px,30vh,300px)}
 #move .stage,#done .stage{min-height:clamp(200px,36vh,340px)}
 #home .stageHd:first-of-type{margin-top:0}
 .prHead{display:flex;align-items:center;gap:8px;margin:2px 0 8px}
@@ -659,6 +671,18 @@ canvas.dcv{position:absolute;inset:0;width:100%;height:100%;touch-action:none;di
   <div class="row" style="margin-top:8px"><button class="btn" id="prGo">Back to Stage 1 &#8594;</button></div>
 </section>
 
+<section class="screen" id="s4">
+  <div class="stageHd">Section 4 &middot; Shapes &amp; paths <span>pen &middot; nodes &middot; trim</span></div>
+  <div class="cards" id="cards4">
+    <button class="card" data-card="star"><svg viewBox="0 0 100 70"><path d="M50 8l9 20 22 2-17 15 5 22-19-12-19 12 5-22-17-15 22-2z" fill="#f2c14e" stroke="#c9932a" stroke-width="3.2" stroke-linejoin="round"/></svg>Star</button>
+    <button class="card" data-card="wave"><svg viewBox="0 0 100 70"><path d="M8 44c10-20 20-20 28 0s18 20 28 0 18-20 28 0" fill="none" stroke="#4aa3e8" stroke-width="6" stroke-linecap="round"/></svg>Wave</button>
+    <button class="card" data-card="arrow"><svg viewBox="0 0 100 70"><path d="M10 30h44V16l30 19-30 19V40H10z" fill="#e2493f" stroke="#a8281f" stroke-width="3.2" stroke-linejoin="round"/></svg>Arrow</button>
+    <button class="card" data-card="ribbon"><svg viewBox="0 0 100 70"><path d="M12 52c14-30 30-30 38-14s24 16 38-14" fill="none" stroke="#a97be0" stroke-width="9" stroke-linecap="round"/></svg>Ribbon</button>
+  </div>
+  <div class="row" style="margin-top:8px"><button class="btn ghost" id="s4Back">&#8962; Cards</button></div>
+  <div class="credit">ندى بوصي</div>
+</section>
+
 <section class="screen" id="draw">
   <div class="mo"><span class="ava" data-mo></span><div class="bub" data-line="draw"></div><button class="spk" data-spk="draw">&#128266;</button></div>
   <div class="tools" id="tools">
@@ -670,8 +694,15 @@ canvas.dcv{position:absolute;inset:0;width:100%;height:100%;touch-action:none;di
     <button class="tool" data-tool="leaf" aria-label="Leaf" title="Tap to drop a leaf"><svg viewBox="0 0 40 40"><path d="M20 6c9 6 12 15 0 28C8 21 11 12 20 6z" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linejoin="round"/><path d="M20 12v18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><b>Leaf</b></button>
     <button class="tool" data-tool="triangle" aria-label="Triangle" title="Tap to drop a triangle"><svg viewBox="0 0 40 40"><path d="M20 7l13 25H7z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></svg><b>Triangle</b></button>
     <button class="tool" data-tool="leafbrush" aria-label="Leaf brush" title="Drag to grow leaves along the path"><svg viewBox="0 0 40 40"><path d="M12 30c-2-8 3-14 10-15-1 8-4 13-10 15z" fill="currentColor" opacity=".85"/><path d="M22 24c1-6 5-9 10-9-2 6-5 8-10 9z" fill="currentColor" opacity=".6"/><path d="M8 34c4-4 8-7 14-10" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg><b>Leaves</b></button>
+    <button class="tool pathTool" data-tool="pen" aria-label="Pen" title="Tap to place points, drag to curve"><svg viewBox="0 0 40 40"><path d="M10 30l4-12 14-9 4 4-9 14z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><circle cx="14" cy="18" r="2.4" fill="currentColor"/><circle cx="28" cy="13" r="2.4" fill="currentColor"/></svg><b>Pen</b></button>
+    <button class="tool pathTool" data-tool="node" aria-label="Nodes" title="Drag the points to edit the path"><svg viewBox="0 0 40 40"><path d="M10 28c6-16 14-16 20 0" fill="none" stroke="currentColor" stroke-width="2.4"/><rect x="6" y="24" width="8" height="8" rx="2" fill="currentColor"/><rect x="26" y="24" width="8" height="8" rx="2" fill="currentColor"/><rect x="16" y="9" width="8" height="8" rx="2" fill="#fff" stroke="currentColor" stroke-width="2.2"/></svg><b>Nodes</b></button>
   </div>
   <div class="hintrow"><div class="toolhint" id="toolHint">Draw with your finger</div><button class="snapBtn on" id="snapBtn">Snap</button></div>
+  <div class="pathTools" id="pathTools">
+    <button class="pbtn" id="pathDone">&#10003; Done path</button>
+    <div class="ptrim"><span>Trim</span><input type="range" id="trimRange" min="0" max="100" value="100"><span id="trimVal">100%</span></div>
+    <button class="pbtn" id="drawOnBtn">&#9654; Draw on</button>
+  </div>
   <div class="swatchrow" id="swatchrow">
     <button data-c="#f78b34" style="background:#f78b34"></button>
     <button data-c="#4aa3e8" style="background:#4aa3e8"></button>
@@ -764,6 +795,7 @@ canvas.dcv{position:absolute;inset:0;width:100%;height:100%;touch-action:none;di
   <div class="stage" id="doneStage">
     <div class="msg">Animation!</div>
   </div>
+  <div id="doneAr"></div>
   <div class="row"><button class="btn" id="finalPlay">&#9654; Play</button><button class="btn ghost" id="toCards">&#8962; Cards</button></div>
   <div class="credit">ندى بوصي</div>
 </section>
@@ -811,7 +843,24 @@ var CARDS = {
   lamp:{name:'Lamp', sw:'After Effects: Opacity keyframes · Fusion: Brightness', type:'Glow!', will:'glow', fill:'#f2c14e', line:'#8a6a2f', scene:'wall', life:'glow', moves:['opacity','move'], fx:['sweep','color','melt'], parts:[{l:'Lamp',a:'glow'}]},
   icecream:{name:'Ice Cream', sw:'Blender: keyframes + Interpolation (Graph Editor)', type:'Stack!', will:'stack', fill:'#f7b6c2', line:'#c4707f', scene:'table', moves:['move','scale'], fx:['burst','melt','splash'], parts:[{l:'Cone',a:''},{l:'Scoop',a:'drop'},{l:'Scoop',a:'drop',d:'0.8s'}]},
   clock:{name:'Clock', sw:'Cinema 4D: Rotation track · After Effects: Rotation keyframes', type:'Tick Tock!', will:'tick', fill:'#f7f1e3', line:'#3b4a5a', scene:'wall', life:'tick', moves:['rotate','move'], fx:['sweep'], parts:[{l:'Face',a:''},{l:'Hands',a:'tick'}]},
-  bicycle:{name:'Bicycle', sw:'After Effects: Rotation + Parent · Cinema 4D: Rotation track', type:'Spin!', will:'spin', fill:'#e2493f', line:'#a8281f', scene:'road', moves:['move','rotate'], fx:['sweep','burst'], parts:[{l:'Frame',a:''},{l:'Wheel',a:'spin'},{l:'Wheel',a:'spin'}]}
+  bicycle:{name:'Bicycle', sw:'After Effects: Rotation + Parent · Cinema 4D: Rotation track', type:'Spin!', will:'spin', fill:'#e2493f', line:'#a8281f', scene:'road', moves:['move','rotate'], fx:['sweep','burst'], parts:[{l:'Frame',a:''},{l:'Wheel',a:'spin'},{l:'Wheel',a:'spin'}]},
+star:{name:'Star', type:'Path shape', pathClosed:true, fill:'#f2c14e', line:'#c9932a', scene:'night', sec:4,
+  will:'draw itself on', sw:'After Effects \u00b7 Shape layer + Trim Paths',
+  ar:'\u0627\u0644\u0634\u0643\u0644 \u0627\u0644\u0645\u063a\u0644\u0642: \u0645\u0633\u0627\u0631 \u064a\u064f\u0631\u0633\u0645 \u0646\u0642\u0637\u0629 \u0628\u0639\u062f \u0646\u0642\u0637\u0629\u060c \u062b\u0645 \u064a\u064f\u063a\u0644\u0642 \u0641\u064a\u0645\u062a\u0644\u0626.',
+  parts:[{l:'Star'}], moves:['move','rotate','scale','opacity'], fx:['mask','circle','sweep','color']},
+wave:{name:'Wave', type:'Bezier curve', fill:'#4aa3e8', line:'#2c7bb0', scene:'sea', sec:4,
+  will:'roll across', sw:'After Effects \u00b7 Pen tool + Trim Paths',
+  ar:'\u0645\u0646\u062d\u0646\u0649 \u0628\u0627\u0632\u064a\u064a\u0647: \u064a\u0645\u0631 \u0627\u0644\u0645\u0633\u0627\u0631 \u0628\u064a\u0646 \u0627\u0644\u0646\u0642\u0627\u0637 \u0628\u0627\u0646\u0633\u064a\u0627\u0628\u060c \u0641\u0644\u0627 \u0632\u0648\u0627\u064a\u0627 \u062d\u0627\u062f\u0629.',
+  parts:[{l:'Wave'}], moves:['move','rotate','scale','opacity'], fx:['mask','circle','sweep','color']},
+arrow:{name:'Arrow', type:'Closed path', pathClosed:true, fill:'#e2493f', line:'#a8281f', scene:'street', sec:4,
+  will:'point the way', sw:'Illustrator \u2192 After Effects \u00b7 Path',
+  ar:'\u0627\u0644\u0645\u0633\u0627\u0631 \u0627\u0644\u0645\u063a\u0644\u0642 \u064a\u064f\u0633\u062a\u0639\u0645\u0644 \u0644\u0644\u062a\u0639\u0628\u0626\u0629\u060c \u0648\u064a\u064f\u062d\u0631\u064e\u0651\u0643 \u0639\u0644\u0649 \u0645\u062d\u064a\u0637\u0647.',
+  parts:[{l:'Arrow'}], moves:['move','rotate','scale','opacity'], fx:['mask','circle','sweep','color']},
+ribbon:{name:'Ribbon', type:'Path stroke', fill:'#a97be0', line:'#7a4fc0', scene:'dusk', sec:4,
+  will:'flow through', sw:'Blender \u00b7 Curve + bevel',
+  ar:'\u0627\u0644\u0645\u0633\u0627\u0631 \u0627\u0644\u0645\u0641\u062a\u0648\u062d \u064a\u064f\u0631\u0633\u0645 \u062e\u0637\u0627\u064b\u060c \u0648\u064a\u064f\u0642\u0637\u0639 \u0641\u064a \u0623\u064a \u0644\u062d\u0638\u0629 \u0645\u0646 \u0637\u0648\u0644\u0647.',
+  parts:[{l:'Ribbon'},{l:'Shadow',opt:true}], moves:['move','rotate','scale','opacity'], fx:['mask','circle','sweep','color']},
+
 };
 var card = 'ball', partIdx = 0, frames = [], starCount = 0, muted = false, cur = 0;
 var COACH = {
@@ -995,6 +1044,10 @@ function startLife(){
 
 /* light reference of the shape to draw */
 var WHY = {
+  star:{t:'Path shape', d:'Points joined into one closed path; trim reveals it over time.'},
+  wave:{t:'Bezier curve', d:'Points joined by smooth handles, so the line bends instead of breaking.'},
+  arrow:{t:'Closed path', d:'A closed path can be filled, and trim can run around its edge.'},
+  ribbon:{t:'Path stroke', d:'An open path drawn as a stroke; trim cuts it anywhere along its length.'},
   ball:{t:'Bounce', d:'Gravity pulls it down, the floor pushes it back. Squash on contact sells the weight.'},
   fish:{t:'Swim', d:'Slow in, slow out. Fins wag on a loop so the motion never stops.'},
   car:{t:'Spin', d:'Wheels rotate around their anchor point, not their middle of the screen.'},
@@ -1192,7 +1245,7 @@ function smoothPath(p, closed){
 function isClosed(p, w){
   return p.length > 7 && Math.hypot(p[0].x - p[p.length-1].x, p[0].y - p[p.length-1].y) < Math.max(18, w*1.7);
 }
-function ribbon(p, w, col){
+function ribbonOn(g, p, w, col){
   var n = p.length, L = [], R = [], i;
   for(i=0;i<n;i++){
     var a = p[Math.max(0,i-1)], b = p[Math.min(n-1,i+1)];
@@ -1203,13 +1256,14 @@ function ribbon(p, w, col){
     L.push({x:p[i].x + nx*hw, y:p[i].y + ny*hw, w:hw});
     R.push({x:p[i].x - nx*hw, y:p[i].y - ny*hw});
   }
-  ctx.beginPath(); ctx.moveTo(L[0].x, L[0].y);
-  for(i=1;i<n;i++) ctx.lineTo(L[i].x, L[i].y);
-  for(i=n-1;i>=0;i--) ctx.lineTo(R[i].x, R[i].y);
-  ctx.closePath(); ctx.fillStyle = col; ctx.fill();
-  ctx.beginPath(); ctx.arc(p[0].x, p[0].y, L[0].w, 0, 7); ctx.fill();
-  ctx.beginPath(); ctx.arc(p[n-1].x, p[n-1].y, L[n-1].w, 0, 7); ctx.fill();
+  g.beginPath(); g.moveTo(L[0].x, L[0].y);
+  for(i=1;i<n;i++) g.lineTo(L[i].x, L[i].y);
+  for(i=n-1;i>=0;i--) g.lineTo(R[i].x, R[i].y);
+  g.closePath(); g.fillStyle = col; g.fill();
+  g.beginPath(); g.arc(p[0].x, p[0].y, L[0].w, 0, 7); g.fill();
+  g.beginPath(); g.arc(p[n-1].x, p[n-1].y, L[n-1].w, 0, 7); g.fill();
 }
+function ribbon(p, w, col){ ribbonOn(ctx, p, w, col); }
 function render(){
   ctx.setTransform(dpr,0,0,dpr,0,0); ctx.clearRect(0,0,W,H);
   var c = CARDS[card] || {}, baseW = strokeW();
@@ -1231,9 +1285,96 @@ function render(){
       ribbon(pts, baseW, col);
     }
   });
+  if(tool === 'node'){
+    var nt = nodeTarget();
+    if(nt && nt.pts){
+      ctx.fillStyle = '#fff'; ctx.strokeStyle = '#0f7bd6'; ctx.lineWidth = 2;
+      nt.pts.forEach(function(q){ ctx.beginPath(); ctx.rect(q.x-5, q.y-5, 10, 10); ctx.fill(); ctx.stroke(); });
+    }
+  }
 }
+
+/* ===== Section 4: pen, nodes, trim path ===== */
+var nodeDrag = -1;
+function isPathCard(){ return (CARDS[card] || {}).sec === 4; }
+function nodeTarget(){
+  if(strokes.length && strokes[0] && strokes[0].pts) return {pts:strokes[0].pts, repaint:function(){ render(); }};
+  var lay = (selLayerEl && selLayerEl._vec) ? selLayerEl : ((lastPart && lastPart._vec) ? lastPart : null);
+  if(lay) return {pts:lay._vec.pts, repaint:function(){ paintVec(lay); }};
+  return null;
+}
+function trimTarget(){
+  if(selLayerEl && selLayerEl._vec) return selLayerEl;
+  if(lastPart && lastPart._vec) return lastPart;
+  return null;
+}
+function paintVec(lay){
+  var v = lay && lay._vec; if(!v) return;
+  var img = lay.tagName === 'IMG' ? lay : lay.querySelector('img');
+  if(!img) return;
+  var c = document.createElement('canvas'); c.width = Math.round(W*dpr); c.height = Math.round(H*dpr);
+  var g = c.getContext('2d'); g.setTransform(dpr,0,0,dpr,0,0);
+  var pts = v.pts, t = (lay._trim == null ? 1 : lay._trim);
+  if(pts && pts.length > 1){
+    var total = 0, segs = [], i;
+    for(i=1;i<pts.length;i++){ var d = Math.hypot(pts[i].x-pts[i-1].x, pts[i].y-pts[i-1].y); segs.push(d); total += d; }
+    var limit = total * Math.max(0, Math.min(1, t)), cut = [{x:pts[0].x, y:pts[0].y}], acc = 0;
+    for(i=1;i<pts.length;i++){
+      var dd = segs[i-1];
+      if(acc + dd >= limit){
+        var u = (limit - acc) / (dd || 1);
+        cut.push({x:pts[i-1].x + (pts[i].x-pts[i-1].x)*u, y:pts[i-1].y + (pts[i].y-pts[i-1].y)*u});
+        break;
+      }
+      acc += dd; cut.push({x:pts[i].x, y:pts[i].y});
+    }
+    var sm = smoothPts(resample(cut, 5), 2);
+    if(v.closed && t >= 0.999){
+      var path = smoothPath(sm, true);
+      g.fillStyle = v.color; g.fill(path);
+      g.lineWidth = Math.max(1.5, v.w*0.16); g.lineJoin = 'round';
+      g.strokeStyle = v.line || '#12212e'; g.stroke(path);
+    } else if(sm.length > 1){
+      ribbonOn(g, sm, v.w, v.color);
+    }
+  }
+  img.src = c.toDataURL();
+}
+function commitPath(){
+  if(!strokes.length || !strokes[0].pts || strokes[0].pts.length < 2) return;
+  var pts = strokes[0].pts.slice(), closed = !!strokes[0].closed || !!(CARDS[card]||{}).pathClosed;
+  addPart();
+  var img = lastPart; if(!img) return;
+  var lay = (img.closest ? img.closest('.layer') : img.parentNode) || img;
+  lay._vec = {pts:pts, closed:closed, color: curFill || (CARDS[card]||{}).fill, line:(CARDS[card]||{}).line, w:strokeW()};
+  lay._trim = 1;
+  img.style.animation = 'none';
+  lay.style.left = '0%'; lay.style.top = '0%'; lay.style.width = '100%'; lay.style.height = '100%';
+  paintVec(lay);
+  selLayerEl = lay; lastPart = lay;
+  var tr = document.getElementById('trimRange'), tv = document.getElementById('trimVal');
+  if(tr){ tr.value = 100; } if(tv){ tv.textContent = '100%'; }
+  beep(620,0.1,'sine',0.12);
+}
+document.getElementById('pathDone').addEventListener('click', function(){ sTick(); commitPath(); });
+document.getElementById('trimRange').addEventListener('input', function(){
+  var lay = trimTarget(); if(!lay) return;
+  lay._trim = (+this.value)/100; paintVec(lay);
+  document.getElementById('trimVal').textContent = this.value + '%';
+});
+document.getElementById('drawOnBtn').addEventListener('click', function(){
+  var lay = trimTarget(); if(!lay) return;
+  var t0 = performance.now(), tr = document.getElementById('trimRange'), tv = document.getElementById('trimVal');
+  (function step(){
+    var u = Math.min(1, (performance.now()-t0)/900);
+    lay._trim = u; paintVec(lay);
+    if(tr) tr.value = Math.round(u*100);
+    if(tv) tv.textContent = Math.round(u*100) + '%';
+    if(u < 1) requestAnimationFrame(step);
+  })();
+});
 var TOOLHINT = {select:'Tap a shape, then drag it', free:'Draw with your finger', circle:'Tap to drop a circle',
-  square:'Tap to drop a square', line:'Tap to drop a straight stick', leaf:'Tap to drop a leaf', triangle:'Tap to drop a triangle', leafbrush:'Drag to grow leaves along the path'};
+  square:'Tap to drop a square', line:'Tap to drop a straight stick', leaf:'Tap to drop a leaf', triangle:'Tap to drop a triangle', leafbrush:'Drag to grow leaves along the path', pen:'Tap to place points \u2014 tap the first point to close', node:'Drag a point to reshape the path'};
 function hintFor(t){ var el = document.getElementById('toolHint'); if(el) el.textContent = TOOLHINT[t] || 'Tap the picture'; }
 
 /* every shape is its own layer: pick one, move one, colour one, delete one */
@@ -1430,6 +1571,22 @@ function stamp(px, py){
 }
 cv.addEventListener('pointerdown', function(e){
   e.preventDefault();
+  if(tool === 'pen'){
+    var pq = pos(e), sq = snapPt(pq.x, pq.y);
+    if(sq){ pq = {x:sq.x, y:sq.y}; snapDot(pq.x, pq.y); }
+    if(!strokes.length){ strokes = [{pts:[pq], pen:true}]; }
+    else {
+      var f0 = strokes[0].pts[0];
+      if(strokes[0].pts.length > 2 && Math.hypot(pq.x-f0.x, pq.y-f0.y) < 20){ strokes[0].closed = true; render(); commitPath(); return; }
+      strokes[0].pts.push(pq);
+    }
+    render(); return;
+  }
+  if(tool === 'node'){
+    var nn = pos(e), nt0 = nodeTarget();
+    if(nt0){ for(var ni=0; ni<nt0.pts.length; ni++){ if(Math.hypot(nt0.pts[ni].x-nn.x, nt0.pts[ni].y-nn.y) < 26){ nodeDrag = ni; return; } } }
+    return;
+  }
   if(tool === 'leafbrush'){
     leafStart(pos(e)); return;
   }
@@ -1446,6 +1603,10 @@ cv.addEventListener('pointerdown', function(e){
   if(cv.setPointerCapture) cv.setPointerCapture(e.pointerId); render();
 });
 cv.addEventListener('pointermove', function(e){
+  if(tool === 'node' && nodeDrag >= 0){
+    var nt1 = nodeTarget(); if(nt1){ var np1 = pos(e); nt1.pts[nodeDrag] = {x:np1.x, y:np1.y}; nt1.repaint(); }
+    return;
+  }
   if(leafActive){ leafMove(pos(e)); return; }
   if(!drawing) return; e.preventDefault();
   var p = pos(e), sp = snapPt(p.x, p.y);
@@ -1482,6 +1643,7 @@ function addPart(){
   drawGate();
 }
 function drawEnd(e){
+  if(tool === 'node'){ nodeDrag = -1; return; }
   if(leafActive){ leafEnd(); return; }
   if(!drawing) return; drawing = false;
   try{ if(e && e.pointerId != null && cv.hasPointerCapture && cv.hasPointerCapture(e.pointerId)) cv.releasePointerCapture(e.pointerId); }catch(err){}
@@ -1493,7 +1655,7 @@ cv.addEventListener('pointerleave', drawEnd);
 window.addEventListener('resize', fitCv);
 
 var hero = document.getElementById('hero');
-var ORDER = ['intro','what','uses','home','principles','draw','move','done'];
+var ORDER = ['intro','what','uses','home','principles','s4','draw','move','done'];
 function show(id){
   var order = ORDER; cur = order.indexOf(id);
   screens.forEach(function(s,k){ s.classList.toggle('on', k === cur); });
@@ -1503,7 +1665,8 @@ function show(id){
   SEEN[id] = 1;
   var tl = document.getElementById('taskLine');
   if(tl){
-    var n = SECOF[id] || 1, tk = TASK[id] || {t:'', tag:'', cls:''};
+    var n = ((CARDS[card] || {}).sec && (id === 'draw' || id === 'move' || id === 'done')) ? CARDS[card].sec : (SECOF[id] || 1);
+    var tk = TASK[id] || {t:'', tag:'', cls:''};
     var tagEl = document.getElementById('taskTag');
     tagEl.textContent = tk.tag; tagEl.className = 'tag ' + (tk.cls || '');
     document.getElementById('taskText').innerHTML = '<span class="sec">\u00a7' + n + ' ' + COURSE[n-1] + '</span> \u2014 ' + tk.t;
@@ -1515,6 +1678,8 @@ function show(id){
   if(id === 'move'){ document.getElementById('moveStage').appendChild(hero); renderChips(); applyToolsFor(card); startLife(); }
   else stopLife();
   if(id === 'done'){
+    var arEl = document.getElementById('doneAr');
+    if(arEl){ var arTxt = (CARDS[card] || {}).ar || ''; arEl.textContent = arTxt; arEl.classList.toggle('on', !!arTxt); }
     startLife();
     document.getElementById('doneStage').appendChild(hero);
     if(CARDS[card].stop){
@@ -1526,7 +1691,7 @@ function show(id){
     var dm = document.querySelector('#doneStage .msg'); if(dm) dm.textContent = 'Motion Graphics';
   }
 }
-var BACKTO = {what:'intro', uses:'what', home:'uses', principles:'home', draw:'home', move:'draw', done:'move'};
+var BACKTO = {what:'intro', uses:'what', home:'uses', principles:'home', s4:'home', draw:'s4', move:'draw', done:'move'};
 backBtn.addEventListener('click', function(){ sTick(); var b = BACKTO[curScreen()]; show(b || 'home'); });
 
 Array.prototype.slice.call(document.querySelectorAll('.card')).forEach(function(c){
@@ -1616,6 +1781,15 @@ bindDrag(document.getElementById('drawStage'));
 bindDrag(document.getElementById('doneStage'));
 function applyToolsFor(c){
   var cfg = CARDS[c] || {};
+  var pathy = (cfg.sec === 4);
+  Array.prototype.slice.call(document.querySelectorAll('.pathTool')).forEach(function(b){ b.style.display = pathy ? '' : 'none'; });
+  var ptw = document.getElementById('pathTools'); if(ptw) ptw.classList.toggle('on', pathy);
+  var tr2 = document.getElementById('tools'); if(tr2) tr2.classList.toggle('pathRow', pathy);
+  if(!pathy && (tool === 'pen' || tool === 'node')){
+    tool = 'free';
+    Array.prototype.slice.call(document.querySelectorAll('.tool')).forEach(function(x){ x.classList.toggle('sel', x.getAttribute('data-tool') === 'free'); });
+    hintFor('free');
+  }
   var moves = cfg.moves || ['move','rotate','scale','opacity','skew','fliph','flipv'];
   var fxs = cfg.fx || ['mask','circle','morph','ripple','pixel','color','sweep','burst'];
   Array.prototype.slice.call(document.querySelectorAll('.mode')).forEach(function(b){
@@ -2458,16 +2632,18 @@ function prMark(p, card){
   });
 })();
 document.getElementById('prGo').addEventListener('click', function(){ sTick(); show('home'); });
+document.getElementById('s4Back').addEventListener('click', function(){ sTick(); show('home'); });
 
 var COURSE = ['What motion graphics is','12 principles of motion','Animation: keyframes & timeline','Shapes & paths','Layers & compositing','Kinetic type','Modeling','Rigging','Materials','Physics: cloth, soft body, particles','Lighting','Camera','Visual effects','Colour & grading','Sound & sync','Story & storyboard','Rendering & export','Software & careers'];
-var SECOF = {intro:1, what:1, uses:1, principles:2, home:3, draw:3, move:3, done:3};
-var SECROW = {1:'what', 2:'principles', 3:'home'};
+var SECOF = {intro:1, what:1, uses:1, principles:2, home:3, s4:4, draw:3, move:3, done:3};
+var SECROW = {1:'what', 2:'principles', 3:'home', 4:'s4'};
 var SEEN = {};
 var TASK = {
   intro:{t:'Press Start. Nothing else is needed here.', tag:'START', cls:''},
   what:{t:'One idea: what motion graphics is. Then press Next.', tag:'REQUIRED: Next', cls:''},
   uses:{t:'Six real examples. Look, then press Next.', tag:'OPTIONAL', cls:'opt'},
   principles:{t:'Move each principle yourself. All 12 are optional.', tag:'OPTIONAL', cls:'opt'},
+  s4:{t:'Four path cards: tap points with the Pen, reshape with Nodes, trim the path.', tag:'FOUR CARDS', cls:'free'},
   home:{t:'Pick any card, in any order. Nothing is locked.', tag:'FREE CHOICE', cls:'free'},
   draw:{t:'Draw over the ghost. First part is required, the rest optional.', tag:'REQUIRED: 1 part', cls:''},
   move:{t:'Drag it, add keyframes, then press Play.', tag:'REQUIRED: Play', cls:''},
