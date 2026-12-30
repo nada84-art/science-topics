@@ -41,6 +41,8 @@ header{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.95);border-
 .mapRow:active{transform:scale(.995)}
 .mapRow .chk{margin-left:auto;font-size:11px;font-weight:900;color:#1f9d63}
 .mapRow .soon{font-size:9.5px;font-weight:900;letter-spacing:.04em;color:#8aa6bd;border:1px solid #dbe4ec;border-radius:999px;padding:2px 6px}
+.credit{direction:rtl;text-align:center;font-size:11px;font-weight:600;letter-spacing:.02em;color:#a8b8c6;background:none;border:0;box-shadow:none;margin:12px 0 0;padding:0 0 34px;pointer-events:none;user-select:none}
+#done .credit{margin-top:16px;padding-bottom:34px}
 #toast{position:fixed;left:12px;right:12px;bottom:16px;z-index:60;background:#12212e;color:#fff;border-radius:13px;padding:11px 13px;font-size:13px;font-weight:700;line-height:1.35;box-shadow:0 10px 26px rgba(10,30,50,.35);opacity:0;transform:translateY(12px);transition:opacity .2s,transform .2s;pointer-events:none}
 #toast.on{opacity:1;transform:translateY(0)}
 .ibtn:active{transform:scale(.95)}.ibtn:disabled{opacity:.35}
@@ -648,6 +650,7 @@ canvas.dcv{position:absolute;inset:0;width:100%;height:100%;touch-action:none;di
   <div class="row" style="margin-top:10px"><button class="btn" id="showBtn" disabled>&#9654; Finish show</button></div>
   <div class="stageHd" style="margin-top:14px">Course map <span>18 sections \u00b7 all open \u00b7 any order</span></div>
   <div class="map" id="courseMap"></div>
+  <div class="credit">ندى بوصي</div>
 </section>
 
 <section class="screen" id="principles">
@@ -762,6 +765,7 @@ canvas.dcv{position:absolute;inset:0;width:100%;height:100%;touch-action:none;di
     <div class="msg">Animation!</div>
   </div>
   <div class="row"><button class="btn" id="finalPlay">&#9654; Play</button><button class="btn ghost" id="toCards">&#8962; Cards</button></div>
+  <div class="credit">ندى بوصي</div>
 </section>
 
 </main>
