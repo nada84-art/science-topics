@@ -60,7 +60,7 @@ body{
   box-shadow:0 10px 30px rgba(15,23,42,.07);overflow:hidden;
 }
 .stage canvas{display:block;width:100%;height:100%;touch-action:none}
-.readout{display:flex;align-items:baseline;gap:12px;justify-content:center;padding:2px 0 0;min-height:44px}
+.readout{display:flex;align-items:center;gap:12px;justify-content:center;padding:2px 0 0;min-height:44px}
 .deg{font-size:38px;font-weight:800;letter-spacing:-1px;font-variant-numeric:tabular-nums;line-height:1.1}
 .deg.lock{color:#f97316}
 .nm{min-width:96px;font-size:18px;font-weight:800;color:#475569;font-family:ui-sans-serif,system-ui,sans-serif;direction:ltr}
@@ -68,15 +68,17 @@ body{
 .nm[data-kind="right"]{color:#7c3aed}
 .nm[data-kind="obtuse"]{color:#c2410c}
 .nm[data-kind="straight"]{color:#0f766e}
+.nm[data-kind="rel"]{color:#0f766e}
 .card{
   background:#fff;border-radius:18px;padding:11px 14px;box-shadow:0 6px 18px rgba(15,23,42,.06);
   min-height:88px;display:flex;align-items:center;
 }
 .card-empty{margin:0;font-size:14px;color:#64748b;line-height:1.5;text-align:center;width:100%}
 .card-done{width:100%}
-.done-head{display:flex;align-items:center;gap:8px;font-weight:800;flex-wrap:wrap}
-.tick{color:#16a34a;font-size:19px;line-height:1}
-.en{font-size:18px;font-family:ui-sans-serif,system-ui,sans-serif;direction:ltr}
+.done-head{display:flex;align-items:flex-start;gap:8px;font-weight:800}
+.head-text{display:flex;flex-direction:column;gap:1px;min-width:0;flex:1 1 auto}
+.tick{color:#16a34a;font-size:19px;line-height:1.2;flex:0 0 auto}
+.en{font-size:18px;font-family:ui-sans-serif,system-ui,sans-serif;direction:ltr;flex:1 1 auto;min-width:0;line-height:1.2}
 .ar{font-size:13.5px;color:#64748b;font-weight:700}
 .why{margin:5px 0 0;font-size:14px;line-height:1.5;color:#334155}
 .rel{margin:4px 0 0;font-size:14px;font-weight:800;color:#ea580c}
@@ -117,8 +119,10 @@ body{
       <div class="card-done" id="cardDone" hidden>
         <div class="done-head">
           <span class="tick">✓</span>
-          <span class="en" id="cEn"></span>
-          <span class="ar" id="cAr"></span>
+          <span class="head-text">
+            <span class="en" id="cEn"></span>
+            <span class="ar" id="cAr"></span>
+          </span>
         </div>
         <p class="why" id="cWhy"></p>
         <p class="rel" id="cRel" hidden></p>
@@ -188,7 +192,7 @@ var STAGES = [
     instr:'في ضلع جاهز على ' + iso('65°') + '. كمّله لتصير الزاوية الجديدة ' + iso('75°') + '.',
     en:'Adjacent angles', ar:'متجاورتين',
     why:'زاويتين حدا بعض: نفس الرأس، وضلع واحد مشترك.',
-    rel:iso('65° + 75°') + ' — بيشتركوا بالضلع والرأس.',
+    rel:iso('65°') + ' و ' + iso('75°') + ' — حدا بعض، وبضلع مشترك.',
     say:'زاويتين متجاورتين، حدا بعض وبضلع مشترك.' },
 
   { key:'complementary', mode:'pair', arms:[0,35], from:35, target:55, given:[[0,35]], val:'35° + 55° = 90°',
@@ -394,8 +398,8 @@ function draw(){
     for (var g = 0; g < st.given.length; g++){
       var a = st.given[g][0], b = st.given[g][1];
       var d = norm180(b - a);
-      fillArc(a, a + d, R * 0.44, 'rgba(148,163,184,.18)');
-      labelAt(Math.round(Math.abs(d)) + '°', a + d / 2, R * 0.66, '#64748b', 'rgba(255,255,255,.94)');
+      fillArc(a, a + d, R * 0.46, 'rgba(148,163,184,.20)');
+      labelAt(Math.round(Math.abs(d)) + '°', a + d / 2, R * 0.54, '#475569', 'rgba(238,242,247,.97)');
     }
   }
 
@@ -417,24 +421,24 @@ function draw(){
   if (st.mode === 'vertical'){
     if (showDraw){
       var a1 = dispDeg;
-      fillArc(0, a1, R * 0.44, 'rgba(249,115,22,.20)');
-      fillArc(180, 180 + a1, R * 0.44, 'rgba(249,115,22,.20)');
-      fillArc(a1, 180, R * 0.44, 'rgba(148,163,184,.16)');
-      fillArc(180 + a1, 360, R * 0.44, 'rgba(148,163,184,.16)');
-      labelAt(Math.round(a1) + '°', a1 / 2, R * 0.66, '#ea580c', 'rgba(255,255,255,.95)');
-      labelAt(Math.round(a1) + '°', 180 + a1 / 2, R * 0.66, '#ea580c', 'rgba(255,255,255,.95)');
-      labelAt(Math.round(180 - a1) + '°', (a1 + 180) / 2, R * 0.66, '#64748b', 'rgba(255,255,255,.94)');
-      labelAt(Math.round(180 - a1) + '°', 180 + a1 + (180 - a1) / 2, R * 0.66, '#64748b', 'rgba(255,255,255,.94)');
+      fillArc(0, a1, R * 0.46, 'rgba(249,115,22,.18)');
+      fillArc(180, 180 + a1, R * 0.46, 'rgba(249,115,22,.18)');
+      fillArc(a1, 180, R * 0.46, 'rgba(148,163,184,.18)');
+      fillArc(180 + a1, 360, R * 0.46, 'rgba(148,163,184,.18)');
+      labelAt(Math.round(a1) + '°', a1 / 2, R * 0.56, '#c2410c', 'rgba(255,243,235,.97)');
+      labelAt(Math.round(a1) + '°', 180 + a1 / 2, R * 0.56, '#c2410c', 'rgba(255,243,235,.97)');
+      labelAt(Math.round(180 - a1) + '°', (a1 + 180) / 2, R * 0.56, '#475569', 'rgba(238,242,247,.97)');
+      labelAt(Math.round(180 - a1) + '°', 180 + a1 + (180 - a1) / 2, R * 0.56, '#475569', 'rgba(238,242,247,.97)');
       drawArm(a1, '#f97316', 6);
       drawArm(a1 + 180, '#f97316', 6);
     }
   } else {
     if (showDraw){
-      fillArc(st.from, dispDeg, R * 0.44, 'rgba(249,115,22,.18)');
+      fillArc(st.from, dispDeg, R * 0.46, 'rgba(249,115,22,.18)');
       var d2 = norm180(dispDeg - st.from);
       if (d2 === -180) d2 = 180;
       if (Math.abs(d2) >= 6){
-        labelAt(Math.round(Math.abs(d2)) + '°', st.from + d2 / 2, R * 0.66, '#ea580c', 'rgba(255,255,255,.95)');
+        labelAt(Math.round(Math.abs(d2)) + '°', st.from + d2 / 2, R * 0.56, '#c2410c', 'rgba(255,243,235,.97)');
       }
       if (Math.abs(Math.abs(d2) - 90) < 0.8){
         rightMark(st.from, dispDeg, R * 0.16, 'rgba(124,58,237,.85)');
@@ -528,13 +532,22 @@ function setFromPointer(deg){
   updateReadout();
 }
 
+function readoutName(m){
+  var st = stage;
+  if (st && (st.mode === 'pair' || st.mode === 'vertical')){
+    return { en: st.en, kind: 'rel' };
+  }
+  return classify(m);
+}
+
 function updateReadout(){
   var st = stage;
   $('degOut').textContent = Math.round(measured) + '°';
-  var c = classify(measured);
+  var c = readoutName(measured);
   var nm = $('nameOut');
   nm.textContent = (measured < 3) ? '' : c.en;
   nm.dataset.kind = c.kind;
+  nm.style.fontSize = c.en.length > 26 ? '13px' : (c.en.length > 20 ? '14px' : (c.en.length > 14 ? '16px' : '18px'));
   $('degOut').classList.toggle('lock', !!(snapped && st && st.target != null));
 }
 
